@@ -3,7 +3,7 @@
 # projectRef 必须能在 projects.yml 的 id 中找到，否则 check:refs 校验失败、构建中断。
 items:
   - projectRef: bid-multi-agent
-    oneLiner: 任务卡驱动的多 Agent 标书写作系统
+    oneLiner: 任务卡驱动的多角色 LLM 标书写作工作流
     cover: /assets/portfolio/bid-multi-agent/cover.svg
     gallery:
       - /assets/portfolio/bid-multi-agent/gallery-1.svg

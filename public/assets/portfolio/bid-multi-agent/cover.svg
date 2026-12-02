@@ -1,13 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="标书智能编写多角色 LLM 工作流封面">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#6e7681"/>
+    </marker>
+  </defs>
+
   <rect width="800" height="450" fill="#0d1117"/>
   <rect x="40" y="40" width="720" height="370" rx="16" fill="#161b22" stroke="#30363d"/>
-  <circle cx="80" cy="80" r="10" fill="#f85149"/>
-  <circle cx="112" cy="80" r="10" fill="#d29922"/>
-  <circle cx="144" cy="80" r="10" fill="#3fb950"/>
-  <text x="400" y="200" font-family="sans-serif" font-size="34" font-weight="700"
-        text-anchor="middle" fill="#58a6ff">标书编写多 Agent 系统</text>
-  <text x="400" y="252" font-family="sans-serif" font-size="20"
-        text-anchor="middle" fill="#8b949e">封面占位图 · 请替换为真实截图 cover.svg</text>
-  <text x="400" y="320" font-family="monospace" font-size="16"
-        text-anchor="middle" fill="#3fb950">LangGraph · Pydantic · FastAPI</text>
+
+  <circle cx="80" cy="80" r="6" fill="#f85149"/>
+  <circle cx="104" cy="80" r="6" fill="#d29922"/>
+  <circle cx="128" cy="80" r="6" fill="#3fb950"/>
+
+  <text x="400" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#e6edf3">标书智能编写多角色 LLM 工作流</text>
+  <text x="400" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" text-anchor="middle" fill="#8b949e">PDF 解析 → 结构化抽取 → 向量入库 → 章节生成 → 语义评审 → Word 导出</text>
+
+  <!-- 输入文档：标书 PDF -->
+  <g>
+    <rect x="56" y="196" width="76" height="96" rx="8" fill="#21262d" stroke="#58a6ff"/>
+    <path d="M116,196 L132,212 L132,196 Z" fill="#0d1117" stroke="#58a6ff"/>
+    <line x1="68" y1="234" x2="120" y2="234" stroke="#6e7681" stroke-width="3" stroke-linecap="round"/>
+    <line x1="68" y1="250" x2="108" y2="250" stroke="#6e7681" stroke-width="3" stroke-linecap="round"/>
+    <line x1="68" y1="266" x2="120" y2="266" stroke="#6e7681" stroke-width="3" stroke-linecap="round"/>
+    <text x="94" y="318" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" text-anchor="middle" fill="#8b949e">标书 PDF</text>
+  </g>
+
+  <!-- 固定流向连线 -->
+  <g stroke="#6e7681" stroke-width="1.5">
+    <line x1="134" y1="244" x2="148" y2="244" marker-end="url(#arr)"/>
+    <line x1="262" y1="244" x2="276" y2="244" marker-end="url(#arr)"/>
+    <line x1="390" y1="244" x2="404" y2="244" marker-end="url(#arr)"/>
+    <line x1="518" y1="244" x2="532" y2="244" marker-end="url(#arr)"/>
+    <line x1="646" y1="244" x2="660" y2="244" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- 角色节点 1：需求分析 -->
+  <g>
+    <rect x="150" y="196" width="110" height="96" rx="10" fill="#21262d" stroke="#bc8cff"/>
+    <circle cx="205" cy="222" r="7" fill="#bc8cff"/>
+    <text x="205" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#e6edf3">需求分析</text>
+    <text x="205" y="276" font-family="Consolas, 'Courier New', monospace" font-size="11" text-anchor="middle" fill="#8b949e">ƒ1 函数节点</text>
+  </g>
+
+  <!-- 角色节点 2：规格卡 -->
+  <g>
+    <rect x="278" y="196" width="110" height="96" rx="10" fill="#21262d" stroke="#d29922"/>
+    <circle cx="333" cy="222" r="7" fill="#d29922"/>
+    <text x="333" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#e6edf3">规格卡</text>
+    <text x="333" y="276" font-family="Consolas, 'Courier New', monospace" font-size="11" text-anchor="middle" fill="#8b949e">ƒ2 函数节点</text>
+  </g>
+
+  <!-- 角色节点 3：章节生成 -->
+  <g>
+    <rect x="406" y="196" width="110" height="96" rx="10" fill="#21262d" stroke="#58a6ff"/>
+    <circle cx="461" cy="222" r="7" fill="#58a6ff"/>
+    <text x="461" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#e6edf3">章节生成</text>
+    <text x="461" y="276" font-family="Consolas, 'Courier New', monospace" font-size="11" text-anchor="middle" fill="#8b949e">ƒ3 函数节点</text>
+  </g>
+
+  <!-- 角色节点 4：语义评审 -->
+  <g>
+    <rect x="534" y="196" width="110" height="96" rx="10" fill="#21262d" stroke="#3fb950"/>
+    <circle cx="589" cy="222" r="7" fill="#3fb950"/>
+    <text x="589" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#e6edf3">语义评审</text>
+    <text x="589" y="276" font-family="Consolas, 'Courier New', monospace" font-size="11" text-anchor="middle" fill="#8b949e">ƒ4 函数节点</text>
+  </g>
+
+  <!-- 输出文档：Word 初稿 -->
+  <g>
+    <rect x="662" y="196" width="76" height="96" rx="8" fill="#21262d" stroke="#3fb950"/>
+    <path d="M722,196 L738,212 L738,196 Z" fill="#0d1117" stroke="#3fb950"/>
+    <line x1="674" y1="234" x2="726" y2="234" stroke="#6e7681" stroke-width="3" stroke-linecap="round"/>
+    <line x1="674" y1="250" x2="714" y2="250" stroke="#6e7681" stroke-width="3" stroke-linecap="round"/>
+    <line x1="674" y1="266" x2="726" y2="266" stroke="#6e7681" stroke-width="3" stroke-linecap="round"/>
+    <text x="700" y="318" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" text-anchor="middle" fill="#8b949e">Word 初稿</text>
+  </g>
+
+  <!-- 底部约束徽章与技术栈 -->
+  <rect x="56" y="352" width="184" height="28" rx="14" fill="#21262d" stroke="#30363d"/>
+  <text x="148" y="370.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" text-anchor="middle" fill="#d29922">预定义函数节点 · 固定编排</text>
+
+  <rect x="252" y="352" width="150" height="28" rx="14" fill="#21262d" stroke="#30363d"/>
+  <text x="327" y="370.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" text-anchor="middle" fill="#bc8cff">引用规则 · 风险报告</text>
+
+  <text x="744" y="370.5" font-family="Consolas, 'Courier New', monospace" font-size="12" text-anchor="end" fill="#8b949e">RAG · FastAPI · Celery · Redis</text>
 </svg>

@@ -2,15 +2,15 @@
 # id 是全局唯一标识，作品集通过 projectRef 引用它；id 一旦发布不要修改（会影响 URL）。
 items:
   - id: bid-multi-agent
-    name: 标书编写多 Agent 系统
+    name: 标书智能编写多角色 LLM 工作流
     type: 个人项目
     role: 独立开发
     start: '2026-09'
     end: present
     status: 进行中
-    summary: 用多 Agent 协作自动完成标书初稿编写与合规检查的演示系统，任务卡驱动、可追溯。
+    summary: 用多角色 LLM 工作流自动完成标书初稿编写与合规检查的演示系统，预定义函数节点固定编排、任务卡驱动、全过程可追溯。
     details:
-      - 设计需求分析、规格卡、执行三类 Agent 的分工与交接协议
+      - 设计需求分析、规格卡、执行三类 LLM 角色的分工与交接协议，以预定义函数节点固定编排，角色不做自主决策
       - 实现基于 ADR-004 的编排器，规格卡自包含、零歧义交接
       - 建立评测与多文档解析能力，按迭代顺序推进二期改进
     techStack: [Python, LangGraph, Pydantic, FastAPI]
