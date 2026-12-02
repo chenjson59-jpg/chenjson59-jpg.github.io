@@ -1,0 +1,27 @@
+---
+// 统计隔离层（设计方案第 9 节）：全站只有本组件接触统计厂商代码。
+// 规则 1：仅生产构建输出脚本，本地 dev 不污染统计。
+// 规则 2：Measurement ID 仍是占位值时不输出，避免向无效账号发脏数据。
+// 日后换 Umami/不蒜子：只改本组件与 consts.ts，页面和布局零改动。
+import { ANALYTICS } from '../consts';
+
+const isPlaceholder = ANALYTICS.gaMeasurementId.startsWith('G-XXXX');
+const enabled = import.meta.env.PROD && !isPlaceholder;
+const id = ANALYTICS.gaMeasurementId;
+---
+
+{
+  enabled && (
+    <>
+      <script async src={`https://www.googletagmanager.com/gtag/js?id=${id}`}></script>
+      <script define:vars={{ id }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        gtag('config', id);
+      </script>
+    </>
+  )
+}

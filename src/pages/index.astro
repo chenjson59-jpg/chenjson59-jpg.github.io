@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+---
+
+<BaseLayout>
+  <section class="hero">
+    <h1>{SITE.name}</h1>
+    <p class="tagline">{SITE.description}</p>
+    <p class="phase-note">
+      阶段 1：部署通路已打通。工作经历、项目经历、作品集与文章流将在阶段 2–3 落地。
+    </p>
+  </section>
+</BaseLayout>
