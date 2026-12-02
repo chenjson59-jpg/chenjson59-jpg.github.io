@@ -1,0 +1,50 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type ProjectItem = CollectionEntry<'projects'>['data']['items'][number];
+
+interface Props {
+  item: ProjectItem;
+}
+
+const { item } = Astro.props;
+const period = item.end === 'present' ? `${item.start} 至今` : `${item.start} – ${item.end}`;
+---
+
+<article class="proj-card">
+  <header class="proj-head">
+    <div>
+      <h3>{item.name}</h3>
+      <p class="proj-sub">
+        {item.type} · {item.role}
+      </p>
+    </div>
+    <div class="proj-side">
+      <span class:list={['status', `status-${item.status}`]}>{item.status}</span>
+      <span class="period">{period}</span>
+    </div>
+  </header>
+  <p class="proj-summary">{item.summary}</p>
+  <ul class="highlights">
+    {item.details.map((d) => <li>{d}</li>)}
+  </ul>
+  {
+    item.techStack.length > 0 && (
+      <ul class="pills">
+        {item.techStack.map((t) => <li class="pill">{t}</li>)}
+      </ul>
+    )
+  }
+  {
+    (item.repoUrl || item.demoUrl) && (
+      <p class="meta-links">
+        {item.repoUrl && (
+          <a href={item.repoUrl} target="_blank" rel="noopener noreferrer">源码仓库 ↗</a>
+        )}
+        {item.demoUrl && (
+          <a href={item.demoUrl} target="_blank" rel="noopener noreferrer">在线演示 ↗</a>
+        )}
+      </p>
+    )
+  }
+</article>

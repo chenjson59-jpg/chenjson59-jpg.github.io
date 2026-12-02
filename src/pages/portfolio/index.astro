@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PortfolioCard from '../../components/PortfolioCard.astro';
+import { getCollection } from 'astro:content';
+
+const portfolioEntry = (await getCollection('portfolio'))[0];
+const projectsEntry = (await getCollection('projects'))[0];
+const projectMap = new Map(projectsEntry.data.items.map((p) => [p.id, p]));
+
+const items = [...portfolioEntry.data.items]
+  .sort((a, b) => a.sortOrder - b.sortOrder)
+  .map((item) => ({ item, project: projectMap.get(item.projectRef) }))
+  // check-refs 已保证引用存在，过滤仅做类型收窄
+  .filter((x): x is { item: typeof x.item; project: NonNullable<typeof x.project> } =>
+    Boolean(x.project),
+  );
+---
+
+<BaseLayout title="作品集" description="精选项目作品与个人贡献">
+  <h1 class="page-title">作品集</h1>
+  <p class="page-note">精选 {items.length} 个代表作，点击卡片查看我的具体贡献。</p>
+  <div class="card-grid">
+    {items.map(({ item, project }) => <PortfolioCard item={item} project={project} />)}
+  </div>
+</BaseLayout>

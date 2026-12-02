@@ -9,40 +9,45 @@
 
 ```bash
 npm install        # 安装依赖
+npm run check:refs # 档案数据交叉引用校验（构建前自动跑，也可手动）
 npm run dev        # 本地预览 http://localhost:4321
 npm run build      # 类型检查 + 生产构建，产物在 dist/
 npm run preview    # 本地预览构建产物
 ```
 
-## 首次上线清单（阶段 0–1）
+## 日常内容维护（不需要写代码）
 
-1. 在 GitHub 创建**公开**仓库，仓库名必须为 `你的用户名.github.io`
-2. 全局替换占位用户名 `your-github-username`，共两处：
-   - `astro.config.mjs` 的 `site`
-   - `src/consts.ts` 的 `SITE.url` 与 `SITE.github`
-3. 初始化并推送：
+所有档案内容在 `src/content/data/` 四个 YAML 文件里。在 GitHub 仓库网页端
+打开文件点编辑（或按 `.` 键打开网页版 VS Code），改完提交，Actions 自动部署。
 
-```bash
-git init
-git add .
-git commit -m "chore: Astro 骨架与 Pages 部署流水线（阶段1）"
-git branch -M main
-git remote add origin https://github.com/你的用户名/你的用户名.github.io.git
-git push -u origin main
-```
+| 你想做的事 | 改哪个文件 | 怎么改 |
+|---|---|---|
+| 改名字、简介、邮箱、GitHub | `profile.yml` | 直接改字段值 |
+| 新增/删除一段工作经历 | `experience.yml` | 复制一个 `- company:` 条目块，改内容；删除整块即可 |
+| 新增项目记录 | `projects.yml` | 加一个条目，`id` 用英文 slug 且全站唯一，发布后不要改 |
+| 作品集上架/下架 | `portfolio.yml` | 加/删条目；`projectRef` 必须等于某个项目的 `id` |
+| 换简历 PDF | 上传覆盖 `public/assets/resume.pdf` | 文件名保持不变，链接就不会变 |
+| 作品集配图 | 传到 `public/assets/portfolio/<项目id>/` | YAML 里写 `/assets/portfolio/<id>/xxx.svg` |
 
-4. 仓库 Settings → Pages → Build and deployment → Source 选择 **GitHub Actions**
-5. 打开 Actions 页确认 Deploy 工作流成功，访问 `https://你的用户名.github.io`
-
-## 内容维护（阶段 2 之后）
-
-档案类内容（经历/作品集/个人资料）只改 `src/content/data/*.yml`，
-在 GitHub 网页端按 `.` 键即可编辑，提交后 Actions 自动部署，无需本地环境。
-字段写错会导致构建失败，线上旧版本不受影响。
+两道安全网：字段缺失或类型错误会被 schema 拦截、引用了不存在的项目会被
+`check:refs` 拦截，两种情况都会让构建失败，**线上旧版本不受影响**，
+去仓库 Actions 页看报错修正后重新提交即可。
 
 ## 目录约定
 
 - `src/pages/` 路由页面；`src/layouts/` 布局；`src/components/` 组件
-- `src/content/` 文章与档案数据（阶段 2 落地）
+- `src/content.config.ts` 五个内容集合的 zod schema（改字段结构才动它）
+- `src/content/data/` 四个档案 YAML（日常维护只动这里）
+- `src/content/posts/` 文章目录，阶段 3 启用
 - `public/` 原样拷贝的静态资源；图片放 `public/assets/`
-- `.github/workflows/` 部署流水线
+- `scripts/check-refs.mjs` 交叉引用校验
+- `.github/workflows/deploy.yml` 部署流水线
+- `dist/`、`.astro/`、`node_modules/` 为本地产物，已 gitignore，不入库
+
+## 首次上线清单（阶段 0–1，已完成留档）
+
+1. GitHub 创建公开仓库，仓库名为 `用户名.github.io`
+2. 替换占位用户名（`astro.config.mjs` 的 site；如更换用户名再改）
+3. git init / commit / remote / push
+4. 仓库 Settings → Pages → Source 选择 GitHub Actions
+5. Actions 绿灯后访问 `https://用户名.github.io`

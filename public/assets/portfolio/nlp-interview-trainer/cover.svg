@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#f6f8fa"/>
+  <rect x="40" y="40" width="720" height="370" rx="16" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="400" y="195" font-family="sans-serif" font-size="34" font-weight="700"
+        text-anchor="middle" fill="#0969da">NLP 面试问答训练文档</text>
+  <text x="400" y="248" font-family="sans-serif" font-size="20"
+        text-anchor="middle" fill="#656d76">封面占位图 · 请替换为真实图片 cover.svg</text>
+  <text x="400" y="320" font-family="monospace" font-size="16"
+        text-anchor="middle" fill="#1a7f37">事实 · 推断 · 夹具 三分法</text>
+</svg>

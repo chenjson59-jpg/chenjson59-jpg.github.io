@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const entry = (await getCollection('projects'))[0];
+const items = [...entry.data.items].sort((a, b) => b.start.localeCompare(a.start));
+const activeCount = items.filter((p) => p.status === '进行中').length;
+---
+
+<BaseLayout title="项目经历" description="我的项目时间线，含进行中与已完成项目">
+  <h1 class="page-title">项目经历</h1>
+  <p class="page-note">共 {items.length} 个项目，其中 {activeCount} 个进行中。精选作品请见<a href="/portfolio/">作品集</a>。</p>
+  <div class="stack">
+    {items.map((item) => <ProjectCard item={item} />)}
+  </div>
+</BaseLayout>

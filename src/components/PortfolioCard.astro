@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type PortfolioItem = CollectionEntry<'portfolio'>['data']['items'][number];
+type ProjectItem = CollectionEntry<'projects'>['data']['items'][number];
+
+interface Props {
+  item: PortfolioItem;
+  project: ProjectItem;
+}
+
+const { item, project } = Astro.props;
+---
+
+<a class="pf-card" href={`/portfolio/${item.projectRef}/`}>
+  <img
+    src={item.cover}
+    alt={`${project.name} 封面图`}
+    width="800"
+    height="450"
+    loading="lazy"
+  />
+  <div class="pf-body">
+    <h3>{project.name}</h3>
+    <p class="pf-oneliner">{item.oneLiner}</p>
+    {
+      project.techStack.length > 0 && (
+        <ul class="pills">
+          {project.techStack.slice(0, 4).map((t) => <li class="pill">{t}</li>)}
+        </ul>
+      )
+    }
+  </div>
+</a>

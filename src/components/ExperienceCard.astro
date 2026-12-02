@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type ExperienceItem = CollectionEntry<'experience'>['data']['items'][number];
+
+interface Props {
+  item: ExperienceItem;
+}
+
+const { item } = Astro.props;
+const period = item.end === 'present' ? `${item.start} 至今` : `${item.start} – ${item.end}`;
+---
+
+<article class="exp-card">
+  <header class="exp-head">
+    <div>
+      <h3>
+        {
+          item.url ? (
+            <a href={item.url} target="_blank" rel="noopener noreferrer">{item.company}</a>
+          ) : (
+            item.company
+          )
+        }
+      </h3>
+      <p class="exp-title">
+        {item.title}{item.location ? ` · ${item.location}` : ''}
+      </p>
+    </div>
+    <span class:list={['period', { current: item.current }]}>{period}</span>
+  </header>
+  <p class="exp-summary">{item.summary}</p>
+  <ul class="highlights">
+    {item.highlights.map((h) => <li>{h}</li>)}
+  </ul>
+  {
+    item.techStack.length > 0 && (
+      <ul class="pills">
+        {item.techStack.map((t) => <li class="pill">{t}</li>)}
+      </ul>
+    )
+  }
+</article>

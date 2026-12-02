@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+type PortfolioItem = CollectionEntry<'portfolio'>['data']['items'][number];
+type ProjectItem = CollectionEntry<'projects'>['data']['items'][number];
+
+export async function getStaticPaths() {
+  const portfolioEntry = (await getCollection('portfolio'))[0];
+  const projectsEntry = (await getCollection('projects'))[0];
+  const projectMap = new Map(projectsEntry.data.items.map((p) => [p.id, p]));
+
+  return portfolioEntry.data.items.map((item) => {
+    const project = projectMap.get(item.projectRef);
+    if (!project) {
+      // check-refs.mjs 会在构建前拦截，这里是防御性兜底
+      throw new Error(`portfolio 引用了不存在的项目 id: ${item.projectRef}`);
+    }
+    return {
+      params: { slug: item.projectRef },
+      props: { item, project },
+    };
+  });
+}
+
+interface Props {
+  item: PortfolioItem;
+  project: ProjectItem;
+}
+
+const { item, project } = Astro.props;
+const period = project.end === 'present' ? `${project.start} 至今` : `${project.start} – ${project.end}`;
+---
+
+<BaseLayout title={project.name} description={item.oneLiner}>
+  <nav class="breadcrumb" aria-label="面包屑">
+    <a href="/portfolio/">作品集</a> <span aria-hidden="true">/</span> {project.name}
+  </nav>
+
+  <article class="pf-detail">
+    <img class="pf-cover" src={item.cover} alt={`${project.name} 封面图`} width="1200" height="675" />
+
+    <h1 class="page-title">{project.name}</h1>
+    <p class="tagline">{item.oneLiner}</p>
+
+    <dl class="pf-meta">
+      <div><dt>角色</dt><dd>{project.role}</dd></div>
+      <div><dt>类型</dt><dd>{project.type}</dd></div>
+      <div><dt>周期</dt><dd>{period}</dd></div>
+      <div><dt>状态</dt><dd><span class:list={['status', `status-${project.status}`]}>{project.status}</span></dd></div>
+    </dl>
+
+    <section>
+      <h2>项目概述</h2>
+      <p>{project.summary}</p>
+      <ul class="highlights">
+        {project.details.map((d) => <li>{d}</li>)}
+      </ul>
+    </section>
+
+    <section>
+      <h2>我的具体贡献</h2>
+      <ul class="highlights">
+        {item.myContribution.map((c) => <li>{c}</li>)}
+      </ul>
+    </section>
+
+    {
+      project.techStack.length > 0 && (
+        <section>
+          <h2>技术栈</h2>
+          <ul class="pills">
+            {project.techStack.map((t) => <li class="pill">{t}</li>)}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      item.gallery.length > 0 && (
+        <section>
+          <h2>项目截图</h2>
+          <div class="gallery">
+            {item.gallery.map((src, i) => (
+              <img src={src} alt={`${project.name} 截图 ${i + 1}`} width="1200" height="675" loading="lazy" />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      (project.repoUrl || project.demoUrl) && (
+        <section class="meta-links">
+          {project.repoUrl && (
+            <a class="link-btn" href={project.repoUrl} target="_blank" rel="noopener noreferrer">源码仓库 ↗</a>
+          )}
+          {project.demoUrl && (
+            <a class="link-btn" href={project.demoUrl} target="_blank" rel="noopener noreferrer">在线演示 ↗</a>
+          )}
+        </section>
+      )
+    }
+  </article>
+</BaseLayout>

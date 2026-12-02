@@ -1,14 +1,41 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../consts';
+import PortfolioCard from '../components/PortfolioCard.astro';
+import { getCollection } from 'astro:content';
+
+const profile = (await getCollection('profile'))[0].data;
+const portfolioItems = (await getCollection('portfolio'))[0].data.items;
+const projects = (await getCollection('projects'))[0].data.items;
+const projectMap = new Map(projects.map((p) => [p.id, p]));
+
+const featured = [...portfolioItems]
+  .sort((a, b) => a.sortOrder - b.sortOrder)
+  .slice(0, 3)
+  .map((item) => ({ item, project: projectMap.get(item.projectRef)! }));
 ---
 
 <BaseLayout>
   <section class="hero">
-    <h1>{SITE.name}</h1>
-    <p class="tagline">{SITE.description}</p>
-    <p class="phase-note">
-      阶段 1：部署通路已打通。工作经历、项目经历、作品集与文章流将在阶段 2–3 落地。
+    <h1>{profile.name}</h1>
+    <p class="tagline">{profile.tagline}</p>
+    <p class="bio">{profile.bio}</p>
+    <p class="hero-links">
+      {profile.github && <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>}
+      {profile.email && <a href={`mailto:${profile.email}`}>邮箱联系</a>}
+      <a class="link-btn" href={profile.resumeUrl} target="_blank" rel="noopener noreferrer">下载简历</a>
     </p>
+  </section>
+
+  <section>
+    <h2 class="section-title">精选作品</h2>
+    <div class="card-grid">
+      {featured.map(({ item, project }) => <PortfolioCard item={item} project={project} />)}
+    </div>
+    <p class="more-link"><a href="/portfolio/">查看全部作品集 →</a></p>
+  </section>
+
+  <section>
+    <h2 class="section-title">最新文章</h2>
+    <p class="page-note">文章模块将在阶段 3 上线，内容来自每日学习日志的 AI 提炼与人工审核。</p>
   </section>
 </BaseLayout>

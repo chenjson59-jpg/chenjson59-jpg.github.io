@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#0d1117"/>
+  <rect x="40" y="40" width="720" height="370" rx="16" fill="#161b22" stroke="#30363d"/>
+  <circle cx="80" cy="80" r="10" fill="#f85149"/>
+  <circle cx="112" cy="80" r="10" fill="#d29922"/>
+  <circle cx="144" cy="80" r="10" fill="#3fb950"/>
+  <text x="400" y="200" font-family="sans-serif" font-size="34" font-weight="700"
+        text-anchor="middle" fill="#58a6ff">标书编写多 Agent 系统</text>
+  <text x="400" y="252" font-family="sans-serif" font-size="20"
+        text-anchor="middle" fill="#8b949e">封面占位图 · 请替换为真实截图 cover.svg</text>
+  <text x="400" y="320" font-family="monospace" font-size="16"
+        text-anchor="middle" fill="#3fb950">LangGraph · Pydantic · FastAPI</text>
+</svg>

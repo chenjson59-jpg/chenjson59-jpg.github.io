@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#0d1117"/>
+  <rect x="40" y="40" width="720" height="370" rx="16" fill="#161b22" stroke="#30363d"/>
+  <text x="400" y="190" font-family="sans-serif" font-size="30" font-weight="700"
+        text-anchor="middle" fill="#58a6ff">编排器任务流截图位</text>
+  <text x="400" y="240" font-family="sans-serif" font-size="18"
+        text-anchor="middle" fill="#8b949e">gallery-1.svg · 阶段 2 占位，替换为真实架构/运行截图</text>
+  <g stroke="#30363d" stroke-width="2">
+    <line x1="180" y1="330" x2="380" y2="330"/>
+    <line x1="420" y1="330" x2="620" y2="330"/>
+  </g>
+  <rect x="120" y="305" width="120" height="50" rx="8" fill="#21262d" stroke="#58a6ff"/>
+  <rect x="340" y="305" width="120" height="50" rx="8" fill="#21262d" stroke="#d29922"/>
+  <rect x="560" y="305" width="120" height="50" rx="8" fill="#21262d" stroke="#3fb950"/>
+</svg>

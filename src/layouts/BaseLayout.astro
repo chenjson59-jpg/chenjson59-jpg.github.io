@@ -1,7 +1,8 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
 import Analytics from '../components/Analytics.astro';
-import { SITE, NAV_ITEMS } from '../consts';
+import { NAV_ITEMS } from '../consts';
+import { getCollection } from 'astro:content';
 import '../styles/global.css';
 
 interface Props {
@@ -10,6 +11,8 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+const profileEntry = (await getCollection('profile'))[0];
+const profile = profileEntry.data;
 const currentPath = Astro.url.pathname;
 const year = new Date().getFullYear();
 ---
@@ -17,13 +20,17 @@ const year = new Date().getFullYear();
 <!doctype html>
 <html lang="zh-CN">
   <head>
-    <BaseHead title={title} description={description} />
+    <BaseHead
+      siteName={profile.name}
+      title={title}
+      description={description ?? profile.tagline}
+    />
     <Analytics />
   </head>
   <body>
     <header class="site-header">
       <nav class="nav" aria-label="主导航">
-        <a class="brand" href="/">{SITE.name}</a>
+        <a class="brand" href="/">{profile.name}</a>
         <ul class="nav-links">
           {
             NAV_ITEMS.map((item) => (
@@ -40,7 +47,7 @@ const year = new Date().getFullYear();
           <li>
             <a
               class="resume-btn"
-              href={SITE.resumeUrl}
+              href={profile.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -54,7 +61,10 @@ const year = new Date().getFullYear();
       <slot />
     </main>
     <footer class="site-footer">
-      <p>© {year} {SITE.name} · 由 Astro 构建 · <a href={SITE.github}>GitHub</a></p>
+      <p>
+        © {year} {profile.name} · 由 Astro 构建
+        {profile.github && <a href={profile.github}>GitHub</a>}
+      </p>
     </footer>
   </body>
 </html>

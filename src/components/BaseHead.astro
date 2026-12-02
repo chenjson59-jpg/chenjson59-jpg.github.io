@@ -1,13 +1,12 @@
 ---
-import { SITE } from '../consts';
-
 interface Props {
+  siteName: string;
   title?: string;
-  description?: string;
+  description: string;
 }
 
-const { title, description = SITE.description } = Astro.props;
-const pageTitle = title ? `${title} | ${SITE.name}` : SITE.title;
+const { siteName, title, description } = Astro.props;
+const pageTitle = title ? `${title} | ${siteName}` : `${siteName}的个人博客`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 

@@ -1,0 +1,91 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+// 文章集合：Markdown/MDX。阶段 2 目录为空（.gitkeep 占位），阶段 3 开始放文章。
+const posts = defineCollection({
+  loader: glob({ pattern: 'posts/**/*.{md,mdx}', base: './src/content' }),
+  schema: z.object({
+    title: z.string(),                          // 文章标题
+    description: z.string().max(160),           // 摘要，同时用于 SEO meta
+    pubDate: z.coerce.date(),                   // 发布日期
+    updatedDate: z.coerce.date().optional(),    // 修订日期
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),          // true 不参与生产构建
+    sourceLogs: z.array(z.string()).default([]), // 溯源日志日期，如 '2026-11-28'
+    topicId: z.string().optional(),             // 对应私有仓库选题 ID
+    cover: z.string().optional(),               // /assets/posts/<slug>/ 下的图片
+  }),
+});
+
+// 个人资料：单文件集合
+const profile = defineCollection({
+  loader: glob({ pattern: 'data/profile.yml', base: './src/content' }),
+  schema: z.object({
+    name: z.string(),
+    tagline: z.string(),                        // 一句话职业定位
+    bio: z.string(),                            // 个人简介，多行用 YAML 块标量，页面 pre-line 渲染
+    location: z.string().optional(),
+    email: z.string().email().optional(),
+    github: z.string().url().optional(),
+    resumeUrl: z.string().optional(),           // 简历 PDF，约定 /assets/resume.pdf
+  }),
+});
+
+// 工作经历：简历式完整履历
+const experience = defineCollection({
+  loader: glob({ pattern: 'data/experience.yml', base: './src/content' }),
+  schema: z.object({
+    items: z.array(z.object({
+      company: z.string(),
+      logo: z.string().optional(),
+      title: z.string(),                        // 职位
+      location: z.string().optional(),
+      start: z.string(),                        // 'YYYY-MM'
+      end: z.string(),                          // 'YYYY-MM' 或 'present'
+      current: z.boolean().default(false),
+      summary: z.string(),
+      highlights: z.array(z.string()),          // 业绩要点，每条一句话
+      techStack: z.array(z.string()).default([]),
+      url: z.string().url().optional(),
+    }))
+  }),
+});
+
+// 项目经历：所有项目的完整时间线
+const projects = defineCollection({
+  loader: glob({ pattern: 'data/projects.yml', base: './src/content' }),
+  schema: z.object({
+    items: z.array(z.object({
+      id: z.string(),                           // 全局唯一 slug，如 'bid-multi-agent'
+      name: z.string(),
+      type: z.enum(['工作项目', '个人项目', '课程项目']),
+      role: z.string(),
+      start: z.string(),                        // 'YYYY-MM'
+      end: z.string(),                          // 'YYYY-MM' 或 'present'
+      status: z.enum(['进行中', '已完成', '已归档']),
+      summary: z.string(),                      // 两句话以内概述
+      details: z.array(z.string()),             // 做了什么、难点、结果
+      techStack: z.array(z.string()).default([]),
+      repoUrl: z.string().url().optional(),
+      demoUrl: z.string().url().optional(),
+      relatedPosts: z.array(z.string()).default([]), // 文章 slug 引用，阶段 3 启用
+    }))
+  }),
+});
+
+// 作品集：精选代表作，通过 projectRef 引用 projects，不重复基础信息
+const portfolio = defineCollection({
+  loader: glob({ pattern: 'data/portfolio.yml', base: './src/content' }),
+  schema: z.object({
+    items: z.array(z.object({
+      projectRef: z.string(),                   // 必须等于 projects.yml 中某个 id
+      oneLiner: z.string(),                     // 卡片上的一句话
+      cover: z.string(),                        // /assets/portfolio/<ref>/ 下的图片
+      gallery: z.array(z.string()).default([]),
+      myContribution: z.array(z.string()),      // "我具体做了什么"，面试官最关心
+      sortOrder: z.number().int().positive(),   // 数字越小越靠前
+    }))
+  }),
+});
+
+export const collections = { posts, profile, experience, projects, portfolio };

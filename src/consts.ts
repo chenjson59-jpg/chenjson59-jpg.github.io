@@ -1,15 +1,5 @@
-// 站点常量集中管理。
-// 日常维护内容请改 src/content/data/*.yml（阶段 2 落地），本文件只在结构性变更时修改。
-export const SITE = {
-  name: '你的名字',
-  title: '你的名字的个人博客',
-  description: '工作经历、项目作品集与学习心得',
-  url: 'https://chenjson59-jpg.github.io',
-  github: 'https://github.com/chenjson59-jpg',
-  resumeUrl: '/assets/resume.pdf',
-} as const;
-
-// 顶部导航顺序见设计方案 3.2；简历按钮在导航右侧单独渲染
+// 站点结构性常量。展示性内容（名字、简介、社交链接、简历地址）统一在
+// src/content/data/profile.yml 维护，本文件只放导航与统计这类"结构配置"。
 export const NAV_ITEMS = [
   { label: '首页', href: '/' },
   { label: '项目经历', href: '/projects/' },
