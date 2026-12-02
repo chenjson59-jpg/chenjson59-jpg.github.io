@@ -12,12 +12,3 @@ items:
       - 沉淀 18 项架构修复记录与 ADR 决策文档
       - 建立需求分析到规格卡的标准化工作流
     sortOrder: 1
-
-  - projectRef: nlp-interview-trainer
-    oneLiner: 可溯源的 NLP 面试问答训练集
-    cover: /assets/portfolio/nlp-interview-trainer/cover.svg
-    gallery: []
-    myContribution:
-      - 设计事实/推断/夹具三分法的答题规范
-      - 完成 8 点到 11 点的修订扩充与交叉校对
-    sortOrder: 2

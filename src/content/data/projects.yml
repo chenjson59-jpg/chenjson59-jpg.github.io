@@ -16,17 +16,3 @@ items:
     techStack: [Python, LangGraph, Pydantic, FastAPI]
     repoUrl: https://github.com/chenjson59-jpg
     relatedPosts: []
-
-  - id: nlp-interview-trainer
-    name: NLP 面试问答训练文档
-    type: 课程项目
-    role: 主要作者
-    start: '2026-10'
-    end: '2026-11'
-    status: 已完成
-    summary: 围绕 NLP 知识点整理的面试问答训练集，强调事实回仓库取证、推断显式标注。
-    details:
-      - 将原始 8 点问答修订扩充为 11 点，区分事实、推断与夹具数据
-      - 建立答题自检规范，数字与结论必须可溯源
-    techStack: [Markdown, NLP, 检索增强]
-    relatedPosts: []
