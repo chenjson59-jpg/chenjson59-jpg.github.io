@@ -3,7 +3,7 @@
 export const NAV_ITEMS = [
   { label: '首页', href: '/' },
   { label: '项目经历', href: '/projects/' },
-  { label: '作品集', href: '/portfolio/' },
+  { label: '作品集', href: '/works/' },
   { label: '工作经历', href: '/experience/' },
   { label: '文章', href: '/posts/' },
 ] as const;

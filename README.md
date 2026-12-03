@@ -45,6 +45,13 @@ npm run preview    # 本地预览构建产物
 - `.github/workflows/deploy.yml` 部署流水线
 - `dist/`、`.astro/`、`node_modules/` 为本地产物，已 gitignore，不入库
 
+## 路由约定（改动前必读）
+
+作品集页面路由是 `/works/`，不是直觉上的 `/portfolio/`：本 GitHub 账号下同名项目仓库 `portfolio`（另一个 React 站点）也开启了 Pages，项目站固定挂载在 `用户名.github.io/portfolio/`，会整体遮蔽本仓库的同路径路由（2026-12-03 实测：线上 `/portfolio/` 返回对方 SPA、详情页 404，本地构建完全正常）。
+
+- 数据集合名 `portfolio`、`src/content/data/portfolio.yml`、资源目录 `public/assets/portfolio/` 不产生页面 URL，保持原名不要改
+- 新增任何一级页面前，先确认账号下没有同名仓库开启 Pages
+- 若 `portfolio` 仓库改名或关停 Pages，可把 `src/pages/works/` 改回 `portfolio/` 并替换全站 5 处 `/works/` 链接；完整背景见 `docs/设计方案.md` 3.1 节
 ## 首次上线清单（阶段 0–1，已完成留档）
 
 1. GitHub 创建公开仓库，仓库名为 `用户名.github.io`
