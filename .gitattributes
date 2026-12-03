@@ -1,0 +1,17 @@
+# 默认：文本文件统一 LF 入库、LF 检出，杜绝 Windows 编辑器产生整文件 CRLF 伪 diff
+* text=auto eol=lf
+
+# Windows 批处理必须 CRLF：cmd.exe 对纯 LF 的 .bat 支持有缺陷，标签/goto 可能异常
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 二进制资源：禁止任何行尾转换
+*.jpg -text
+*.jpeg -text
+*.png -text
+*.gif -text
+*.webp -text
+*.ico -text
+*.pdf -text
+*.woff -text
+*.woff2 -text

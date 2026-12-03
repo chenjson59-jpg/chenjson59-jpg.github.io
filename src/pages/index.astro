@@ -16,6 +16,17 @@ const featured = [...portfolioItems]
 
 <BaseLayout>
   <section class="hero">
+    {
+      profile.avatar && (
+        <img
+          class="hero-avatar"
+          src={profile.avatar}
+          alt={`${profile.name} 的头像`}
+          width="144"
+          height="144"
+        />
+      )
+    }
     <h1>{profile.name}</h1>
     <p class="tagline">{profile.tagline}</p>
     <p class="bio">{profile.bio}</p>

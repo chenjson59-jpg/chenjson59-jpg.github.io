@@ -27,6 +27,7 @@ npm run preview    # 本地预览构建产物
 | 新增项目记录 | `projects.yml` | 加一个条目，`id` 用英文 slug 且全站唯一，发布后不要改 |
 | 作品集上架/下架 | `portfolio.yml` | 加/删条目；`projectRef` 必须等于某个项目的 `id` |
 | 换简历 PDF | 上传覆盖 `public/assets/resume.pdf` | 文件名保持不变，链接就不会变 |
+| 换头像 | 上传正方形图片覆盖 `public/assets/avatar.jpg` | 建议 ≥256×256，文件名不变则无需改配置；想换路径才改 `profile.yml` 的 `avatar` |
 | 作品集配图 | 传到 `public/assets/portfolio/<项目id>/` | YAML 里写 `/assets/portfolio/<id>/xxx.svg` |
 
 两道安全网：字段缺失或类型错误会被 schema 拦截、引用了不存在的项目会被

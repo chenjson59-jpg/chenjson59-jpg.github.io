@@ -28,6 +28,7 @@ const profile = defineCollection({
     email: z.string().email().optional(),
     github: z.string().url().optional(),
     resumeUrl: z.string().optional(),           // 简历 PDF，约定 /assets/resume.pdf
+    avatar: z.string().optional(),              // 头像，约定 /assets/avatar.jpg
   }),
 });
 

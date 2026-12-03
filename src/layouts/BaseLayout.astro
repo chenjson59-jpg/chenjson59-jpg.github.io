@@ -30,7 +30,20 @@ const year = new Date().getFullYear();
   <body>
     <header class="site-header">
       <nav class="nav" aria-label="主导航">
-        <a class="brand" href="/">{profile.name}</a>
+        <a class="brand" href="/">
+          {
+            profile.avatar && (
+              <img
+                class="brand-avatar"
+                src={profile.avatar}
+                alt={`${profile.name} 的头像`}
+                width="32"
+                height="32"
+              />
+            )
+          }
+          <span>{profile.name}</span>
+        </a>
         <ul class="nav-links">
           {
             NAV_ITEMS.map((item) => (

@@ -5,11 +5,13 @@
   --color-text: #1f2328;
   --color-muted: #656d76;
   --color-accent: #0969da;
-  --color-border: #d0d7de;
-  --color-bg: #ffffff;
+  --color-border: #e3e8ef;
+  --color-bg: #f5f8fc;
   --color-surface: #f6f8fa;
   --color-green: #1a7f37;
   --color-gray: #656d76;
+  --shadow-card: 0 1px 2px rgba(16, 42, 82, 0.04), 0 6px 16px rgba(16, 42, 82, 0.06);
+  --shadow-card-hover: 0 4px 10px rgba(16, 42, 82, 0.08), 0 12px 28px rgba(16, 42, 82, 0.1);
   --max-width: 72rem;
 }
 
@@ -20,7 +22,6 @@
 html {
   font-family: var(--font-sans);
   color: var(--color-text);
-  background: var(--color-bg);
   line-height: 1.7;
 }
 
@@ -29,6 +30,9 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  /* 淡冷色渐变底：顶部接近白，向下过渡到浅蓝灰，营造层次而不干扰阅读 */
+  background: linear-gradient(180deg, #f7fafd 0%, #edf2f8 55%, #e9eff7 100%);
+  background-attachment: fixed;
 }
 
 a {
@@ -52,7 +56,12 @@ a:hover {
 
 .site-header {
   border-bottom: 1px solid var(--color-border);
-  background: var(--color-bg);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
 .nav {
@@ -70,6 +79,22 @@ a:hover {
   font-weight: 700;
   font-size: 1.1rem;
   color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+.brand-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 1px 4px rgba(16, 42, 82, 0.15);
 }
 
 .nav-links {
@@ -114,7 +139,21 @@ a:hover {
 /* ---------- 首页英雄区 ---------- */
 
 .hero {
-  padding: 2.5rem 0 1.5rem;
+  padding: 2.5rem;
+  border-radius: 1rem;
+  border: 1px solid #dbe7f7;
+  background: linear-gradient(135deg, #e8f1ff 0%, #f7faff 70%);
+  box-shadow: var(--shadow-card);
+}
+
+.hero-avatar {
+  width: 144px;
+  height: 144px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #ffffff;
+  box-shadow: 0 8px 24px rgba(16, 42, 82, 0.18);
+  margin-bottom: 1.25rem;
 }
 
 .hero h1 {
@@ -201,7 +240,8 @@ a:hover {
   border: 1px solid var(--color-border);
   border-radius: 0.75rem;
   padding: 1.25rem 1.5rem;
-  background: var(--color-bg);
+  background: #ffffff;
+  box-shadow: var(--shadow-card);
 }
 
 .exp-card h3,
@@ -328,14 +368,15 @@ a:hover {
   border-radius: 0.75rem;
   overflow: hidden;
   color: var(--color-text);
-  background: var(--color-bg);
+  background: #ffffff;
+  box-shadow: var(--shadow-card);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .pf-card:hover {
   text-decoration: none;
   transform: translateY(-3px);
-  box-shadow: 0 6px 18px rgba(31, 35, 40, 0.12);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .pf-card img {
@@ -463,5 +504,14 @@ a:hover {
 
   .hero h1 {
     font-size: 1.7rem;
+  }
+
+  .hero {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .hero-avatar {
+    width: 112px;
+    height: 112px;
   }
 }
