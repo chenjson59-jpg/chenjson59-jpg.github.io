@@ -30,6 +30,15 @@ interface Props {
 
 const { item, project } = Astro.props;
 const period = project.end === 'present' ? `${project.start} 至今` : `${project.start} – ${project.end}`;
+
+// 相关文章：relatedPosts 存文章 slug（文件名去扩展名），check-refs 已保证引用有效
+const allPosts = await getCollection('posts', ({ data }) =>
+  import.meta.env.PROD ? !data.draft : true,
+);
+const postMap = new Map(allPosts.map((p) => [p.id.replace(/^posts\//, ''), p]));
+const related = project.relatedPosts
+  .map((slug) => postMap.get(slug))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
 ---
 
 <BaseLayout title={project.name} description={item.oneLiner}>
@@ -85,6 +94,24 @@ const period = project.end === 'present' ? `${project.start} 至今` : `${projec
               <img src={src} alt={`${project.name} 截图 ${i + 1}`} width="1200" height="675" loading="lazy" />
             ))}
           </div>
+        </section>
+      )
+    }
+
+    {
+      related.length > 0 && (
+        <section>
+          <h2>相关文章</h2>
+          <ul class="related-posts">
+            {related.map((post) => (
+              <li>
+                <a href={`/${post.id.replace(/^posts\//, 'posts/')}/`}>{post.data.title}</a>
+                <time datetime={post.data.pubDate.toISOString()}>
+                  {post.data.pubDate.toLocaleDateString('zh-CN')}
+                </time>
+              </li>
+            ))}
+          </ul>
         </section>
       )
     }

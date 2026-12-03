@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PortfolioCard from '../components/PortfolioCard.astro';
+import PostCard from '../components/PostCard.astro';
 import { getCollection } from 'astro:content';
 
 const profile = (await getCollection('profile'))[0].data;
@@ -12,6 +13,12 @@ const featured = [...portfolioItems]
   .sort((a, b) => a.sortOrder - b.sortOrder)
   .slice(0, 3)
   .map((item) => ({ item, project: projectMap.get(item.projectRef)! }));
+
+const latestPosts = (
+  await getCollection('posts', ({ data }) => (import.meta.env.PROD ? !data.draft : true))
+)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 5);
 ---
 
 <BaseLayout>
@@ -47,6 +54,17 @@ const featured = [...portfolioItems]
 
   <section>
     <h2 class="section-title">最新文章</h2>
-    <p class="page-note">文章模块将在阶段 3 上线，内容来自每日学习日志的 AI 提炼与人工审核。</p>
+    {
+      latestPosts.length > 0 ? (
+        <>
+          <div class="post-list">
+            {latestPosts.map((post) => <PostCard post={post} />)}
+          </div>
+          <p class="more-link"><a href="/posts/">查看全部文章 →</a></p>
+        </>
+      ) : (
+        <p class="page-note">还没有发布文章，内容将来自每日学习日志的 AI 提炼与人工审核。</p>
+      )
+    }
   </section>
 </BaseLayout>

@@ -13,7 +13,27 @@ npm run check:refs # 档案数据交叉引用校验（构建前自动跑，也�
 npm run dev        # 本地预览 http://localhost:4321
 npm run build      # 类型检查 + 生产构建，产物在 dist/
 npm run preview    # 本地预览构建产物
+npm run new:post -- my-slug "中文标题"  # 生成带 frontmatter 的文章草稿
 ```
+
+## 发布文章
+
+推荐用脚手架生成，避免手写 frontmatter 出错：
+
+```bash
+npm run new:post -- rag-notes "RAG 检索优化笔记"
+# 生成 src/content/posts/YYYY-MM-DD-rag-notes.md，draft 默认为 true
+```
+
+写完正文后把 frontmatter 的 `draft` 改为 `false` 即参与发布。规则：
+
+- 文件名即 URL，slug 只能用小写字母、数字、连字符，发布后不要改名（外链会失效）
+- `draft: true` 的文章不会出现在线上页面、RSS 和 sitemap 中，本地 dev 可见
+- `tags` 写中文标签即可，标签页自动生成；`sourceLogs` 里的日期**必须加引号**
+  （写 `['2026-12-01']` 不要写 `[2026-12-01]`，否则 YAML 会解析成日期对象导致构建失败）
+- 文章配图放 `public/assets/posts/<slug>/`，frontmatter 的 `cover` 填 `/assets/posts/<slug>/xxx.svg`
+- 订阅地址 `/rss.xml`，站点地图 `/sitemap-index.xml`，均自动生成无需手改
+
 
 ## 日常内容维护（不需要写代码）
 
@@ -39,9 +59,10 @@ npm run preview    # 本地预览构建产物
 - `src/pages/` 路由页面；`src/layouts/` 布局；`src/components/` 组件
 - `src/content.config.ts` 五个内容集合的 zod schema（改字段结构才动它）
 - `src/content/data/` 四个档案 YAML（日常维护只动这里）
-- `src/content/posts/` 文章目录，阶段 3 启用
+- `src/content/posts/` 文章目录（Markdown，文件名即 slug）
+- `src/pages/rss.xml.js` RSS 输出；sitemap 由 astro.config 的集成自动生成
 - `public/` 原样拷贝的静态资源；图片放 `public/assets/`
-- `scripts/check-refs.mjs` 交叉引用校验
+- `scripts/check-refs.mjs` 交叉引用校验；`scripts/new-post.mjs` 文章脚手架
 - `.github/workflows/deploy.yml` 部署流水线
 - `dist/`、`.astro/`、`node_modules/` 为本地产物，已 gitignore，不入库
 
@@ -52,6 +73,7 @@ npm run preview    # 本地预览构建产物
 - 数据集合名 `portfolio`、`src/content/data/portfolio.yml`、资源目录 `public/assets/portfolio/` 不产生页面 URL，保持原名不要改
 - 新增任何一级页面前，先确认账号下没有同名仓库开启 Pages
 - 若 `portfolio` 仓库改名或关停 Pages，可把 `src/pages/works/` 改回 `portfolio/` 并替换全站 5 处 `/works/` 链接；完整背景见 `docs/设计方案.md` 3.1 节
+
 ## 首次上线清单（阶段 0–1，已完成留档）
 
 1. GitHub 创建公开仓库，仓库名为 `用户名.github.io`

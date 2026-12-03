@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+
+type Post = CollectionEntry<'posts'>;
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) =>
+    import.meta.env.PROD ? !data.draft : true,
+  );
+  const sorted = posts.sort(
+    (a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf(),
+  );
+
+  return sorted.map((post, index) => {
+    // Astro 7 的 rest 路由参数要求字符串：entry.id 去掉 'posts/' 前缀
+    const slug = post.id.replace(/^posts\//, '');
+    return {
+      params: { slug },
+      props: {
+        post,
+        older: sorted[index - 1] ?? null, // 上一篇（更早发布）
+        newer: sorted[index + 1] ?? null, // 下一篇（更晚发布）
+      },
+    };
+  });
+}
+
+interface Props {
+  post: Post;
+  older: Post | null;
+  newer: Post | null;
+}
+
+const { post, older, newer } = Astro.props;
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const pubLabel = post.data.pubDate.toLocaleDateString('zh-CN', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+const postHref = (p: Post) => `/${p.id.replace(/^posts\//, 'posts/')}/`;
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article class="post-detail">
+    <header class="post-header">
+      <h1 class="post-h1">{post.data.title}</h1>
+      <div class="post-meta">
+        <time datetime={post.data.pubDate.toISOString()}>{pubLabel}</time>
+        {
+          post.data.updatedDate && (
+            <span class="post-updated">
+              更新于 {post.data.updatedDate.toLocaleDateString('zh-CN')}
+            </span>
+          )
+        }
+      </div>
+      {
+        post.data.tags.length > 0 && (
+          <ul class="pills">
+            {post.data.tags.map((tag) => (
+              <li><a class="pill tag-pill" href={`/tags/${tag}/`}># {tag}</a></li>
+            ))}
+          </ul>
+        )
+      }
+    </header>
+
+    {
+      toc.length > 0 && (
+        <nav class="toc" aria-label="文章目录">
+          <h2>目录</h2>
+          <ul>
+            {toc.map((h) => (
+              <li class:list={[`toc-l${h.depth}`]}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+
+  <nav class="post-nav" aria-label="文章翻页">
+    {
+      older && (
+        <a class="post-nav-item" href={postHref(older)}>
+          <span class="post-nav-dir">上一篇</span>
+          <span class="post-nav-title">{older.data.title}</span>
+        </a>
+      )
+    }
+    {newer && (
+      <a class="post-nav-item post-nav-next" href={postHref(newer)}>
+        <span class="post-nav-dir">下一篇</span>
+        <span class="post-nav-title">{newer.data.title}</span>
+      </a>
+    )}
+  </nav>
+</BaseLayout>

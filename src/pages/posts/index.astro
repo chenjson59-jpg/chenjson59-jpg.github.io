@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+
+// 生产构建过滤草稿；本地 dev 保留草稿便于预览
+const allPosts = await getCollection('posts', ({ data }) =>
+  import.meta.env.PROD ? !data.draft : true,
+);
+const posts = allPosts.sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+// 标签云：统计每个标签的文章数
+const tagCounts = new Map<string, number>();
+for (const post of posts) {
+  for (const tag of post.data.tags) {
+    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+  }
+}
+const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
+---
+
+<BaseLayout title="文章" description="学习心得与项目复盘文章，来自每日日志的提炼与人工审核">
+  <h1 class="page-title">文章</h1>
+  <p class="page-note">共 {posts.length} 篇，按发布时间倒序排列。</p>
+
+  {
+    tags.length > 0 && (
+      <nav class="tag-cloud" aria-label="标签筛选">
+        {tags.map(([tag, count]) => (
+          <a class="pill tag-pill" href={`/tags/${tag}/`}>
+            # {tag} <span class="tag-count">{count}</span>
+          </a>
+        ))}
+      </nav>
+    )
+  }
+
+  <div class="post-list">
+    {posts.map((post) => <PostCard post={post} />)}
+  </div>
+</BaseLayout>

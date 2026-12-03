@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type Post = CollectionEntry<'posts'>;
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { data } = post;
+// glob loader 的 entry.id 形如 'posts/2026-11-20-journal-workflow'，站内链接去掉集合前缀
+const href = `/${post.id.replace(/^posts\//, 'posts/')}/`;
+const pubLabel = data.pubDate.toLocaleDateString('zh-CN', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<article class="post-card">
+  {
+    data.cover && (
+      <a href={href} class="post-cover-link" aria-hidden="true" tabindex="-1">
+        <img src={data.cover} alt="" loading="lazy" width="800" height="450" />
+      </a>
+    )
+  }
+  <div class="post-body">
+    <h2 class="post-title"><a href={href}>{data.title}</a></h2>
+    <p class="post-desc">{data.description}</p>
+    <div class="post-meta">
+      <time datetime={data.pubDate.toISOString()}>{pubLabel}</time>
+      {
+        data.updatedDate && (
+          <span class="post-updated">
+            更新于 {data.updatedDate.toLocaleDateString('zh-CN')}
+          </span>
+        )
+      }
+    </div>
+    {
+      data.tags.length > 0 && (
+        <ul class="pills">
+          {data.tags.map((tag) => (
+            <li><a class="pill tag-pill" href={`/tags/${tag}/`}># {tag}</a></li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</article>

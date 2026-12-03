@@ -15,4 +15,4 @@ items:
       - 建立评测与多文档解析能力，按迭代顺序推进二期改进
     techStack: [Python, LangGraph, Pydantic, FastAPI]
     repoUrl: https://github.com/chenjson59-jpg
-    relatedPosts: []
+    relatedPosts: ['2026-11-20-journal-workflow', '2026-12-01-astro-upgrade']

@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Sitemap 行在阶段 3 接入 @astrojs/sitemap 后补充：
-# Sitemap: https://your-github-username.github.io/sitemap-index.xml
+Sitemap: https://chenjson59-jpg.github.io/sitemap-index.xml

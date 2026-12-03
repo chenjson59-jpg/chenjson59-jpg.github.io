@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#0d1117"/>
+  <rect x="40" y="40" width="720" height="370" rx="16" fill="#161b22" stroke="#30363d"/>
+  <text x="400" y="200" font-family="sans-serif" font-size="32" font-weight="700"
+        text-anchor="middle" fill="#d29922">Astro 5 → 7 安全升级</text>
+  <text x="400" y="252" font-family="sans-serif" font-size="18"
+        text-anchor="middle" fill="#8b949e">文章封面占位 · 替换为 public/assets/posts/astro-upgrade/ 下真实图片</text>
+  <text x="400" y="320" font-family="monospace" font-size="15"
+        text-anchor="middle" fill="#3fb950">npm audit · 0 vulnerabilities</text>
+</svg>

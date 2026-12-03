@@ -1,4 +1,5 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'zod';
 import { glob } from 'astro/loaders';
 
 // 文章集合：Markdown/MDX。阶段 2 目录为空（.gitkeep 占位），阶段 3 开始放文章。
@@ -25,8 +26,8 @@ const profile = defineCollection({
     tagline: z.string(),                        // 一句话职业定位
     bio: z.string(),                            // 个人简介，多行用 YAML 块标量，页面 pre-line 渲染
     location: z.string().optional(),
-    email: z.string().email().optional(),
-    github: z.string().url().optional(),
+    email: z.email().optional(),
+    github: z.url().optional(),
     resumeUrl: z.string().optional(),           // 简历 PDF，约定 /assets/resume.pdf
     avatar: z.string().optional(),              // 头像，约定 /assets/avatar.jpg
   }),
@@ -47,7 +48,7 @@ const experience = defineCollection({
       summary: z.string(),
       highlights: z.array(z.string()),          // 业绩要点，每条一句话
       techStack: z.array(z.string()).default([]),
-      url: z.string().url().optional(),
+      url: z.url().optional(),
     }))
   }),
 });
@@ -67,8 +68,8 @@ const projects = defineCollection({
       summary: z.string(),                      // 两句话以内概述
       details: z.array(z.string()),             // 做了什么、难点、结果
       techStack: z.array(z.string()).default([]),
-      repoUrl: z.string().url().optional(),
-      demoUrl: z.string().url().optional(),
+      repoUrl: z.url().optional(),
+      demoUrl: z.url().optional(),
       relatedPosts: z.array(z.string()).default([]), // 文章 slug 引用，阶段 3 启用
     }))
   }),
