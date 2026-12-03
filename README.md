@@ -16,6 +16,14 @@ npm run preview    # 本地预览构建产物
 npm run new:post -- my-slug "中文标题"  # 生成带 frontmatter 的文章草稿
 ```
 
+视觉改动的双视口验收（无头 Edge，无需装依赖；先 `npm run preview` 再执行）：
+
+```bash
+node scripts/verify-visual.mjs http://localhost:4321
+# 14 项断言：HTTP 状态、SVG 合规（无 BOM/脚本/占位图元描述）、DOM 引用、1440/375 双视口截图
+# 截图产物在 outputs/screenshots/，该目录已 gitignore，不入库
+```
+
 ## 发布文章
 
 推荐用脚手架生成，避免手写 frontmatter 出错：

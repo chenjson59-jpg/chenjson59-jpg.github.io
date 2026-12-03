@@ -18,3 +18,6 @@ yarn-error.log*
 # 系统文件
 .DS_Store
 Thumbs.db
+
+# 本地视觉验证截图与临时产物（脚本 scripts/verify-visual.mjs 入库，截图不入库）
+outputs/

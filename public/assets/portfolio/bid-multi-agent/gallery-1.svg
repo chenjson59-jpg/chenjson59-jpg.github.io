@@ -1,15 +1,121 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="标书智能编写多角色 LLM 工作流技术架构图，自上而下五层：输入层、RAG 数据层、编排层、异步运行层、输出层；编排层为预定义函数节点固定编排，角色不做自主决策">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#6e7681"/>
+    </marker>
+  </defs>
+
   <rect width="800" height="450" fill="#0d1117"/>
   <rect x="40" y="40" width="720" height="370" rx="16" fill="#161b22" stroke="#30363d"/>
-  <text x="400" y="190" font-family="sans-serif" font-size="30" font-weight="700"
-        text-anchor="middle" fill="#58a6ff">编排器任务流截图位</text>
-  <text x="400" y="240" font-family="sans-serif" font-size="18"
-        text-anchor="middle" fill="#8b949e">gallery-1.svg · 阶段 2 占位，替换为真实架构/运行截图</text>
-  <g stroke="#30363d" stroke-width="2">
-    <line x1="180" y1="330" x2="380" y2="330"/>
-    <line x1="420" y1="330" x2="620" y2="330"/>
+
+  <circle cx="80" cy="62" r="6" fill="#f85149"/>
+  <circle cx="104" cy="62" r="6" fill="#d29922"/>
+  <circle cx="128" cy="62" r="6" fill="#3fb950"/>
+
+  <text x="400" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#e6edf3">标书智能编写多角色 LLM 工作流 · 技术架构</text>
+
+  <!-- 层间向下数据流箭头 -->
+  <g stroke="#6e7681" stroke-width="1.5">
+    <line x1="400" y1="139" x2="400" y2="145" marker-end="url(#arr)"/>
+    <line x1="400" y1="186" x2="400" y2="192" marker-end="url(#arr)"/>
+    <line x1="400" y1="273" x2="400" y2="279" marker-end="url(#arr)"/>
+    <line x1="400" y1="320" x2="400" y2="326" marker-end="url(#arr)"/>
   </g>
-  <rect x="120" y="305" width="120" height="50" rx="8" fill="#21262d" stroke="#58a6ff"/>
-  <rect x="340" y="305" width="120" height="50" rx="8" fill="#21262d" stroke="#d29922"/>
-  <rect x="560" y="305" width="120" height="50" rx="8" fill="#21262d" stroke="#3fb950"/>
+
+  <!-- 第 1 层：输入层 -->
+  <g>
+    <rect x="56" y="100" width="688" height="38" rx="10" fill="#0d1117" stroke="#30363d"/>
+    <rect x="57" y="101" width="98" height="36" fill="#21262d"/>
+    <line x1="63" y1="108" x2="63" y2="130" stroke="#58a6ff" stroke-width="3" stroke-linecap="round"/>
+    <text x="106" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#58a6ff">输入层</text>
+    <line x1="156" y1="107" x2="156" y2="131" stroke="#30363d"/>
+    <rect x="319" y="105" width="130" height="28" rx="8" fill="#21262d" stroke="#58a6ff"/>
+    <text x="384" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" text-anchor="middle" fill="#e6edf3">单文件标书 PDF</text>
+    <rect x="465" y="105" width="126" height="28" rx="8" fill="#21262d" stroke="#58a6ff"/>
+    <text x="528" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" text-anchor="middle" fill="#e6edf3">补遗 / 更正公告</text>
+  </g>
+
+  <!-- 第 2 层：RAG 数据层 -->
+  <g>
+    <rect x="56" y="147" width="688" height="38" rx="10" fill="#0d1117" stroke="#30363d"/>
+    <rect x="57" y="148" width="98" height="36" fill="#21262d"/>
+    <line x1="63" y1="155" x2="63" y2="177" stroke="#bc8cff" stroke-width="3" stroke-linecap="round"/>
+    <text x="106" y="171" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#bc8cff">RAG数据层</text>
+    <line x1="156" y1="154" x2="156" y2="178" stroke="#30363d"/>
+    <rect x="247" y="152" width="104" height="28" rx="8" fill="#21262d" stroke="#bc8cff"/>
+    <text x="299" y="171" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" text-anchor="middle" fill="#e6edf3">PDF 解析</text>
+    <line x1="351" y1="166" x2="381" y2="166" stroke="#6e7681" stroke-width="1.5" marker-end="url(#arr)"/>
+    <rect x="381" y="152" width="148" height="28" rx="8" fill="#21262d" stroke="#bc8cff"/>
+    <text x="455" y="171" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" text-anchor="middle" fill="#e6edf3">LLM 结构化抽取</text>
+    <line x1="529" y1="166" x2="559" y2="166" stroke="#6e7681" stroke-width="1.5" marker-end="url(#arr)"/>
+    <rect x="559" y="152" width="104" height="28" rx="8" fill="#21262d" stroke="#bc8cff"/>
+    <text x="611" y="171" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" text-anchor="middle" fill="#e6edf3">向量入库</text>
+  </g>
+
+  <!-- 第 3 层：编排层（重点：预定义函数节点 · 固定编排） -->
+  <g>
+    <rect x="56" y="194" width="688" height="78" rx="10" fill="#0d1117" stroke="#d29922"/>
+    <rect x="57" y="195" width="98" height="76" fill="#21262d"/>
+    <line x1="63" y1="204" x2="63" y2="262" stroke="#d29922" stroke-width="3" stroke-linecap="round"/>
+    <text x="106" y="237" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#d29922">编排层</text>
+    <line x1="156" y1="201" x2="156" y2="265" stroke="#30363d"/>
+    <rect x="201" y="202" width="118" height="30" rx="8" fill="#21262d" stroke="#d29922"/>
+    <text x="260" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#e6edf3">ƒ1 需求分析</text>
+    <rect x="331" y="202" width="118" height="30" rx="8" fill="#21262d" stroke="#d29922"/>
+    <text x="390" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#e6edf3">ƒ2 规格卡</text>
+    <rect x="461" y="202" width="118" height="30" rx="8" fill="#21262d" stroke="#d29922"/>
+    <text x="520" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#e6edf3">ƒ3 章节生成</text>
+    <rect x="591" y="202" width="118" height="30" rx="8" fill="#21262d" stroke="#d29922"/>
+    <text x="650" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#e6edf3">ƒ4 语义评审</text>
+    <text x="455" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" text-anchor="middle" fill="#d29922">预定义函数节点 · 固定编排 · 角色不做自主决策</text>
+    <text x="455" y="266" font-family="Consolas, 'Courier New', monospace" font-size="10.5" text-anchor="middle" fill="#8b949e">Prompt 约束 · 引用规则 · 占位符 · 风险报告</text>
+  </g>
+
+  <!-- 第 4 层：异步运行层 -->
+  <g>
+    <rect x="56" y="281" width="688" height="38" rx="10" fill="#0d1117" stroke="#30363d"/>
+    <rect x="57" y="282" width="98" height="36" fill="#21262d"/>
+    <line x1="63" y1="289" x2="63" y2="311" stroke="#58a6ff" stroke-width="3" stroke-linecap="round"/>
+    <text x="106" y="305" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#58a6ff">异步运行层</text>
+    <line x1="156" y1="288" x2="156" y2="312" stroke="#30363d"/>
+    <rect x="198" y="286" width="88" height="28" rx="8" fill="#21262d" stroke="#58a6ff"/>
+    <text x="242" y="304" font-family="Consolas, 'Courier New', monospace" font-size="11" text-anchor="middle" fill="#58a6ff">FastAPI</text>
+    <rect x="298" y="286" width="80" height="28" rx="8" fill="#21262d" stroke="#58a6ff"/>
+    <text x="338" y="304" font-family="Consolas, 'Courier New', monospace" font-size="11" text-anchor="middle" fill="#58a6ff">Celery</text>
+    <rect x="390" y="286" width="74" height="28" rx="8" fill="#21262d" stroke="#58a6ff"/>
+    <text x="427" y="304" font-family="Consolas, 'Courier New', monospace" font-size="11" text-anchor="middle" fill="#58a6ff">Redis</text>
+    <line x1="465" y1="300" x2="474" y2="300" stroke="#6e7681" stroke-width="1.5" marker-end="url(#arr)"/>
+    <rect x="476" y="286" width="236" height="28" rx="8" fill="#21262d" stroke="#30363d"/>
+    <text x="594" y="304" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" text-anchor="middle" fill="#e6edf3">长任务异步执行 · 状态查询 · 章节并发</text>
+  </g>
+
+  <!-- 第 5 层：输出层 -->
+  <g>
+    <rect x="56" y="328" width="688" height="38" rx="10" fill="#0d1117" stroke="#30363d"/>
+    <rect x="57" y="329" width="98" height="36" fill="#21262d"/>
+    <line x1="63" y1="336" x2="63" y2="358" stroke="#3fb950" stroke-width="3" stroke-linecap="round"/>
+    <text x="106" y="352" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#3fb950">输出层</text>
+    <line x1="156" y1="335" x2="156" y2="359" stroke="#30363d"/>
+    <rect x="265" y="333" width="104" height="28" rx="8" fill="#21262d" stroke="#3fb950"/>
+    <text x="317" y="352" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" text-anchor="middle" fill="#e6edf3">语义评审</text>
+    <line x1="369" y1="347" x2="399" y2="347" stroke="#6e7681" stroke-width="1.5" marker-end="url(#arr)"/>
+    <rect x="399" y="333" width="104" height="28" rx="8" fill="#21262d" stroke="#3fb950"/>
+    <text x="451" y="352" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" text-anchor="middle" fill="#e6edf3">有限修订</text>
+    <line x1="503" y1="347" x2="533" y2="347" stroke="#6e7681" stroke-width="1.5" marker-end="url(#arr)"/>
+    <rect x="533" y="333" width="112" height="28" rx="8" fill="#21262d" stroke="#3fb950"/>
+    <text x="589" y="352" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" text-anchor="middle" fill="#e6edf3">Word 导出</text>
+  </g>
+
+  <!-- 底部：实际跟进过的工程问题标签 -->
+  <text x="157" y="391" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#8b949e">工程问题跟进：</text>
+  <g>
+    <rect x="242" y="376" width="92" height="22" rx="11" fill="#21262d" stroke="#30363d"/>
+    <text x="288" y="391" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" text-anchor="middle" fill="#f85149">非法 JSON</text>
+    <rect x="344" y="376" width="80" height="22" rx="11" fill="#21262d" stroke="#30363d"/>
+    <text x="384" y="391" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" text-anchor="middle" fill="#f85149">输出截断</text>
+    <rect x="434" y="376" width="80" height="22" rx="11" fill="#21262d" stroke="#30363d"/>
+    <text x="474" y="391" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" text-anchor="middle" fill="#f85149">检索为空</text>
+    <rect x="524" y="376" width="102" height="22" rx="11" fill="#21262d" stroke="#30363d"/>
+    <text x="575" y="391" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" text-anchor="middle" fill="#f85149">修订次数失效</text>
+  </g>
 </svg>
