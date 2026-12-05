@@ -54,7 +54,7 @@ npm run new:post -- rag-notes "RAG 检索优化笔记"
 | 新增/删除一段工作经历 | `experience.yml` | 复制一个 `- company:` 条目块，改内容；删除整块即可 |
 | 新增项目记录 | `projects.yml` | 加一个条目，`id` 用英文 slug 且全站唯一，发布后不要改 |
 | 作品集上架/下架 | `portfolio.yml` | 加/删条目；`projectRef` 必须等于某个项目的 `id` |
-| 换简历 PDF | 上传覆盖 `public/assets/resume.pdf` | 文件名保持不变，链接就不会变 |
+| 换简历 PDF | 上传覆盖 `public/assets/resume.pdf` | 文件名保持不变，链接就不会变；改文字内容优先编辑 `scripts/resume/gen_resume.py` 后用 Python 重新生成（reportlab，需 Windows 中文字体），不要把含手机号等敏感信息的 PDF 直接入库 |
 | 换头像 | 上传正方形图片覆盖 `public/assets/avatar.jpg` | 建议 ≥256×256，文件名不变则无需改配置；想换路径才改 `profile.yml` 的 `avatar` |
 | 作品集配图 | 传到 `public/assets/portfolio/<项目id>/` | YAML 里写 `/assets/portfolio/<id>/xxx.svg` |
 
@@ -70,7 +70,7 @@ npm run new:post -- rag-notes "RAG 检索优化笔记"
 - `src/content/posts/` 文章目录（Markdown，文件名即 slug）
 - `src/pages/rss.xml.js` RSS 输出；sitemap 由 astro.config 的集成自动生成
 - `public/` 原样拷贝的静态资源；图片放 `public/assets/`
-- `scripts/check-refs.mjs` 交叉引用校验；`scripts/new-post.mjs` 文章脚手架
+- `scripts/check-refs.mjs` 交叉引用校验；`scripts/new-post.mjs` 文章脚手架；`scripts/resume/gen_resume.py` 脱敏简历 PDF 生成器（默认输出到 `public/assets/resume.pdf`）
 - `.github/workflows/deploy.yml` 部署流水线
 - `dist/`、`.astro/`、`node_modules/` 为本地产物，已 gitignore，不入库
 
