@@ -11,6 +11,6 @@ export const NAV_ITEMS = [
 // 统计隔离层配置（设计方案第 9 节）。换厂商只改本文件 + Analytics.astro
 export const ANALYTICS = {
   provider: 'ga',
-  // TODO(阶段4): 申请 GA 后替换为真实 Measurement ID；占位值期间组件不输出任何脚本
-  gaMeasurementId: 'G-XXXXXXXXXX',
+  // 真实 GA4 Measurement ID（2026-12-05 接入 S4-02）；ID 为公网可见标识非密钥，组件仅在生产构建输出脚本
+  gaMeasurementId: 'G-6X3RF04BF3',
 } as const;
