@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Pinterest 内容运营工作流封面">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#6e7681"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="450" fill="#0d1117"/>
+  <rect x="40" y="40" width="720" height="370" rx="16" fill="#161b22" stroke="#30363d"/>
+
+  <circle cx="80" cy="80" r="6" fill="#f85149"/>
+  <circle cx="104" cy="80" r="6" fill="#d29922"/>
+  <circle cx="128" cy="80" r="6" fill="#3fb950"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="400" y="118" font-size="26" font-weight="700" text-anchor="middle" fill="#e6edf3">Pinterest 内容运营工作流</text>
+    <text x="400" y="148" font-size="13" text-anchor="middle" fill="#8b949e">Coze 编排：选题 → 配文 → 图片生成 → 定时发布</text>
+  </g>
+
+  <!-- 流向箭头 -->
+  <g stroke="#6e7681" stroke-width="1.5">
+    <line x1="196" y1="260" x2="236" y2="260" marker-end="url(#arr)"/>
+    <line x1="380" y1="260" x2="420" y2="260" marker-end="url(#arr)"/>
+    <line x1="564" y1="260" x2="604" y2="260" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- 节点 1：选题（清单） -->
+  <g>
+    <rect x="56" y="200" width="136" height="120" rx="10" fill="#21262d" stroke="#58a6ff"/>
+    <text x="70" y="222" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#8b949e">01</text>
+    <g fill="none" stroke="#58a6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="108" y="228" width="32" height="38" rx="4"/>
+      <path d="M112,240 l3.5,3.5 l7,-8"/>
+      <line x1="126" y1="242" x2="136" y2="242"/>
+      <path d="M112,254 l3.5,3.5 l7,-8"/>
+      <line x1="126" y1="256" x2="133" y2="256"/>
+    </g>
+    <text x="124" y="294" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#e6edf3">选题</text>
+  </g>
+
+  <!-- 节点 2：配文（文案行） -->
+  <g>
+    <rect x="240" y="200" width="136" height="120" rx="10" fill="#21262d" stroke="#d29922"/>
+    <text x="254" y="222" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#8b949e">02</text>
+    <g fill="none" stroke="#d29922" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="292" y="228" width="32" height="38" rx="4"/>
+      <path d="M316,228 L324,236 L324,228 Z" fill="#0d1117"/>
+      <line x1="298" y1="242" x2="318" y2="242"/>
+      <line x1="298" y1="250" x2="318" y2="250"/>
+      <line x1="298" y1="258" x2="312" y2="258"/>
+    </g>
+    <text x="308" y="294" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#e6edf3">配文</text>
+  </g>
+
+  <!-- 节点 3：图片生成（图片框） -->
+  <g>
+    <rect x="424" y="200" width="136" height="120" rx="10" fill="#21262d" stroke="#bc8cff"/>
+    <text x="438" y="222" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#8b949e">03</text>
+    <g fill="none" stroke="#bc8cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="476" y="228" width="32" height="38" rx="4"/>
+      <circle cx="486" cy="238" r="3.5"/>
+      <path d="M480,260 L489,249 L496,256 L502,250 L506,254"/>
+    </g>
+    <text x="492" y="294" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#e6edf3">图片生成</text>
+  </g>
+
+  <!-- 节点 4：定时发布（时钟） -->
+  <g>
+    <rect x="608" y="200" width="136" height="120" rx="10" fill="#21262d" stroke="#3fb950"/>
+    <text x="622" y="222" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#8b949e">04</text>
+    <g fill="none" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="676" cy="247" r="18"/>
+      <line x1="676" y1="247" x2="676" y2="237"/>
+      <line x1="676" y1="247" x2="684" y2="251"/>
+    </g>
+    <text x="676" y="294" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#e6edf3">定时发布</text>
+  </g>
+
+  <!-- Pinterest 平台徽章 -->
+  <circle cx="184" cy="200" r="15" fill="#e60023" stroke="#0d1117" stroke-width="3"/>
+  <text x="184" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#ffffff">P</text>
+
+  <!-- 底部说明 -->
+  <rect x="56" y="352" width="208" height="28" rx="14" fill="#21262d" stroke="#30363d"/>
+  <text x="160" y="370.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" text-anchor="middle" fill="#58a6ff">Coze 固定编排 · 四节点流水线</text>
+  <text x="744" y="370.5" font-family="Consolas, 'Courier New', monospace" font-size="12" text-anchor="end" fill="#8b949e">Pinterest · Scheduler</text>
+</svg>

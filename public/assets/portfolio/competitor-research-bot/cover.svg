@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="竞品独立站调研机器人封面">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#6e7681"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="450" fill="#0d1117"/>
+  <rect x="40" y="40" width="720" height="370" rx="16" fill="#161b22" stroke="#30363d"/>
+
+  <circle cx="80" cy="80" r="6" fill="#f85149"/>
+  <circle cx="104" cy="80" r="6" fill="#d29922"/>
+  <circle cx="128" cy="80" r="6" fill="#3fb950"/>
+
+  <text x="400" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#e6edf3">竞品独立站调研机器人</text>
+  <text x="400" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" text-anchor="middle" fill="#8b949e">竞品采集 → 结构化抽取 → 对比分析 · 方案设计中</text>
+
+  <!-- 输入：竞品独立站卡片 A -->
+  <g>
+    <rect x="56" y="172" width="140" height="52" rx="8" fill="#21262d" stroke="#58a6ff"/>
+    <circle cx="68" cy="183" r="2.5" fill="#6e7681"/>
+    <circle cx="78" cy="183" r="2.5" fill="#6e7681"/>
+    <circle cx="88" cy="183" r="2.5" fill="#6e7681"/>
+    <rect x="98" y="177" width="86" height="12" rx="6" fill="#0d1117" stroke="#30363d"/>
+    <text x="105" y="186.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#8b949e">独立站 A</text>
+    <line x1="60" y1="194" x2="192" y2="194" stroke="#30363d"/>
+    <rect x="66" y="202" width="88" height="5" rx="2.5" fill="#30363d"/>
+    <rect x="66" y="212" width="64" height="5" rx="2.5" fill="#30363d"/>
+    <rect x="168" y="202" width="18" height="15" rx="4" fill="#58a6ff"/>
+  </g>
+
+  <!-- 输入：竞品独立站卡片 B -->
+  <g>
+    <rect x="56" y="234" width="140" height="52" rx="8" fill="#21262d" stroke="#d29922"/>
+    <circle cx="68" cy="245" r="2.5" fill="#6e7681"/>
+    <circle cx="78" cy="245" r="2.5" fill="#6e7681"/>
+    <circle cx="88" cy="245" r="2.5" fill="#6e7681"/>
+    <rect x="98" y="239" width="86" height="12" rx="6" fill="#0d1117" stroke="#30363d"/>
+    <text x="105" y="248.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#8b949e">独立站 B</text>
+    <line x1="60" y1="256" x2="192" y2="256" stroke="#30363d"/>
+    <rect x="66" y="264" width="88" height="5" rx="2.5" fill="#30363d"/>
+    <rect x="66" y="274" width="64" height="5" rx="2.5" fill="#30363d"/>
+    <rect x="168" y="264" width="18" height="15" rx="4" fill="#d29922"/>
+  </g>
+
+  <!-- 输入：竞品独立站卡片 C -->
+  <g>
+    <rect x="56" y="296" width="140" height="52" rx="8" fill="#21262d" stroke="#3fb950"/>
+    <circle cx="68" cy="307" r="2.5" fill="#6e7681"/>
+    <circle cx="78" cy="307" r="2.5" fill="#6e7681"/>
+    <circle cx="88" cy="307" r="2.5" fill="#6e7681"/>
+    <rect x="98" y="301" width="86" height="12" rx="6" fill="#0d1117" stroke="#30363d"/>
+    <text x="105" y="310.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#8b949e">独立站 C</text>
+    <line x1="60" y1="318" x2="192" y2="318" stroke="#30363d"/>
+    <rect x="66" y="326" width="88" height="5" rx="2.5" fill="#30363d"/>
+    <rect x="66" y="336" width="64" height="5" rx="2.5" fill="#30363d"/>
+    <rect x="168" y="326" width="18" height="15" rx="4" fill="#3fb950"/>
+  </g>
+
+  <!-- 汇聚连线与输出箭头 -->
+  <g stroke="#6e7681" stroke-width="1.5">
+    <line x1="196" y1="198" x2="341" y2="246" marker-end="url(#arr)"/>
+    <line x1="196" y1="260" x2="341" y2="260" marker-end="url(#arr)"/>
+    <line x1="196" y1="322" x2="341" y2="274" marker-end="url(#arr)"/>
+    <line x1="429" y1="260" x2="510" y2="260" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- 中间分析节点：放大镜 -->
+  <g>
+    <circle cx="385" cy="260" r="44" fill="#21262d" stroke="#bc8cff" stroke-width="2"/>
+    <circle cx="377" cy="252" r="15" fill="none" stroke="#bc8cff" stroke-width="4"/>
+    <line x1="388" y1="263" x2="400" y2="275" stroke="#bc8cff" stroke-width="5" stroke-linecap="round"/>
+    <text x="385" y="324" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#e6edf3">分析节点</text>
+  </g>
+
+  <!-- 输出：结构化对比报告 -->
+  <g>
+    <rect x="512" y="192" width="232" height="136" rx="10" fill="#21262d" stroke="#3fb950"/>
+    <path d="M512,202 a10,10 0 0 1 10,-10 h212 a10,10 0 0 1 10,10 v18 h-232 z" fill="#30363d"/>
+    <text x="628" y="211" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#e6edf3">结构化对比报告</text>
+    <g stroke="#30363d" stroke-width="1">
+      <line x1="512" y1="220" x2="744" y2="220"/>
+      <line x1="512" y1="247" x2="744" y2="247"/>
+      <line x1="512" y1="274" x2="744" y2="274"/>
+      <line x1="512" y1="301" x2="744" y2="301"/>
+      <line x1="584" y1="220" x2="584" y2="328"/>
+      <line x1="664" y1="220" x2="664" y2="328"/>
+    </g>
+    <text x="548" y="238" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" text-anchor="middle" fill="#8b949e">字段</text>
+    <text x="624" y="238" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" text-anchor="middle" fill="#8b949e">站点 A</text>
+    <text x="704" y="238" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" text-anchor="middle" fill="#8b949e">站点 B</text>
+    <text x="548" y="264.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" text-anchor="middle" fill="#e6edf3">字段 1</text>
+    <text x="548" y="291.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" text-anchor="middle" fill="#e6edf3">字段 2</text>
+    <text x="548" y="318.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" text-anchor="middle" fill="#e6edf3">字段 3</text>
+    <rect x="592" y="256.5" width="48" height="8" rx="4" fill="#58a6ff"/>
+    <rect x="672" y="256.5" width="60" height="8" rx="4" fill="#58a6ff"/>
+    <rect x="592" y="283.5" width="38" height="8" rx="4" fill="#d29922"/>
+    <rect x="672" y="283.5" width="56" height="8" rx="4" fill="#3fb950"/>
+    <rect x="592" y="310.5" width="60" height="8" rx="4" fill="#3fb950"/>
+    <rect x="672" y="310.5" width="40" height="8" rx="4" fill="#bc8cff"/>
+    <text x="628" y="348" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" text-anchor="middle" fill="#8b949e">对比报告输出</text>
+  </g>
+
+  <!-- 底部说明 -->
+  <rect x="56" y="366" width="172" height="28" rx="14" fill="#21262d" stroke="#30363d"/>
+  <text x="142" y="384.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" text-anchor="middle" fill="#d29922">抽象示意 · 非真实数据</text>
+  <text x="744" y="384.5" font-family="Consolas, 'Courier New', monospace" font-size="12" text-anchor="end" fill="#8b949e">CRAWL · EXTRACT · COMPARE</text>
+</svg>

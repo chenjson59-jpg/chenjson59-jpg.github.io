@@ -16,3 +16,28 @@ items:
     techStack: [Python, LangGraph, Pydantic, FastAPI]
     repoUrl: https://github.com/chenjson59-jpg
     relatedPosts: ['2026-11-20-journal-workflow', '2026-12-01-astro-upgrade']
+
+  - id: competitor-research-bot
+    name: 竞品独立站调研机器人
+    type: 个人项目
+    role: 方案设计中
+    start: '2026-12'
+    end: present
+    status: 进行中
+    summary: 面向跨境独立站场景的竞品调研自动化工具，当前处于方案设计阶段，输入输出边界与技术选型确认后补充实现细节。
+    details:
+      - 项目处于方案设计阶段，详细架构、技术选型与实现进展确认后在本条目持续更新
+    techStack: []
+
+  - id: pinterest-content-workflow
+    name: Pinterest 内容运营工作流
+    type: 工作项目
+    role: 工作流搭建与运营支持
+    start: '2025-07'
+    end: '2025-12'
+    status: 已完成
+    summary: 基于 Coze 搭建 Pinterest 内容运营工作流，串联选题、配文、图片生成与定时发布节点，并配合 Shopify 独立站配置按业务反馈持续调优。
+    details:
+      - 使用 Coze 串联选题、配文、图片生成和定时发布节点，完成流程配置、调试与问题排查
+      - 参与 Shopify 独立站基础配置，根据业务反馈调整提示词与工作流节点，积累 AIGC 工具在真实运营场景的落地经验
+    techStack: [Coze, Shopify, AIGC]

@@ -12,3 +12,17 @@ items:
       - 沉淀 18 项架构修复记录与 ADR 决策文档
       - 建立需求分析到规格卡的标准化工作流
     sortOrder: 1
+
+  - projectRef: competitor-research-bot
+    oneLiner: 跨境独立站竞品调研自动化工具（方案设计中）
+    cover: /assets/portfolio/competitor-research-bot/cover.svg
+    myContribution:
+      - 方案设计与素材整理中，具体贡献待项目启动后补充
+    sortOrder: 2
+  - projectRef: pinterest-content-workflow
+    oneLiner: Coze 驱动的 Pinterest 选题到定时发布内容流水线
+    cover: /assets/portfolio/pinterest-content-workflow/cover.svg
+    myContribution:
+      - 承担 Coze 工作流的节点编排、流程配置、调试与问题排查
+      - 根据业务反馈迭代提示词与工作流节点，配合完成 Shopify 独立站基础配置
+    sortOrder: 3
