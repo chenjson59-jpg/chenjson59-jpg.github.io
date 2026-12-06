@@ -1,4 +1,5 @@
 @echo off
+chcp 65001 >nul
 setlocal EnableExtensions
 
 cd /d "%~dp0..\.."
@@ -61,7 +62,7 @@ if not defined STAGED_JOURNAL (
 for %%F in ("%STAGED_JOURNAL%") do set "JOURNAL_DATE=%%~nF"
 
 echo [5/6] Committing %JOURNAL_DATE% ...
-git commit -m "??: ???? %JOURNAL_DATE%???7?" || goto validation_failed
+git commit -m "内容: 每日日志 %JOURNAL_DATE%（阶段7）" || goto validation_failed
 
 echo [6/6] Pushing via proxy %PROXY% ...
 git -c http.proxy="%PROXY%" push
