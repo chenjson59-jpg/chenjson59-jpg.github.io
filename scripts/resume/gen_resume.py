@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""脱敏简历 PDF 生成器（reportlab，单页 A4）。
-相对原件改动：删除手机号；作品链接由 /portfolio/ 改为 /works/；元数据 Title 正确写中文。
+相对原件改动：删除手机号；作品链接由 /portfolio/ 改为 /works/；姓名与元数据 Title/Author 统一为 ChenJson。
 字体：SimSun 正文、SimHei 标题（来自 C:\Windows\Fonts，本机生成）。
 用法：python gen_resume.py <输出路径>
 """
@@ -68,7 +68,7 @@ def header_row(left, date_text):
 WORKS_URL = 'https://chenjson59-jpg.github.io/works/'
 
 story = []
-story.append(Paragraph('陈嘉盛', styles['name']))
+story.append(Paragraph('ChenJson', styles['name']))
 story.append(Paragraph('AI应用开发工程师', styles['title']))
 story.append(Paragraph('邮箱：chenjson02507@163.com&nbsp;&nbsp;|&nbsp;&nbsp;本科&nbsp;&nbsp;|&nbsp;&nbsp;广东深圳', styles['contact']))
 story.append(Paragraph('方向：Python 后端、RAG 应用、LLM 工作流、智能体应用、AIGC 系统开发与工程化落地', styles['direction']))
@@ -134,7 +134,7 @@ def footer(canvas, doc):
     canvas.saveState()
     canvas.setFont('SimSun', 7.5)
     canvas.setFillColor(GRAY)
-    canvas.drawCentredString(A4[0] / 2, 16, '陈嘉盛 - AI应用开发工程师简历  第 1 页')
+    canvas.drawCentredString(A4[0] / 2, 16, 'ChenJson - AI应用开发工程师简历  第 1 页')
     canvas.restoreState()
 
 # 默认覆盖仓库内简历文件（文件名保持 resume.pdf 不变，profile.yml 的 resumeUrl 无需改动）
@@ -143,7 +143,7 @@ out = sys.argv[1] if len(sys.argv) > 1 else _default_out
 doc = BaseDocTemplate(
     out, pagesize=A4,
     leftMargin=40, rightMargin=40, topMargin=30, bottomMargin=26,
-    title='陈嘉盛 - AI应用开发工程师简历', author='Chen Jiasheng',
+    title='ChenJson - AI应用开发工程师简历', author='ChenJson',
 )
 frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id='main',
               leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
