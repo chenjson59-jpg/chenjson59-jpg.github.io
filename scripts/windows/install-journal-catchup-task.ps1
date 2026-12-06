@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
   安装阶段 7 的 Windows 登录补偿任务：用户登录时运行 new-journal-draft.mjs --catchup。
   只生成 draft:true 草稿，不发布、不提交、不推送。
@@ -22,7 +22,7 @@ if (-not (Test-Path $scriptPath)) {
   throw "找不到日志脚手架：$scriptPath"
 }
 
-$taskCommand = '/d /c "{0}" "{1}" --catchup >>"{2}" 2>&1' -f $nodeCommand, $scriptPath, $logPath
+$taskCommand = '/d /c ""{0}" "{1}" --catchup >>"{2}" 2>&1"' -f $nodeCommand, $scriptPath, $logPath
 $action = New-ScheduledTaskAction -Execute 'cmd.exe' -Argument $taskCommand -WorkingDirectory $repoRoot
 $trigger = New-ScheduledTaskTrigger -AtLogOn
 $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 10) -MultipleInstances IgnoreNew

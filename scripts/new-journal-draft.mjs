@@ -73,6 +73,15 @@ function gitClue(dateStr) {
   }
 }
 
+const CLUE_BLOCKED_PATTERNS = [
+  /公司/, /有限公司/, /科大讯飞/, /数浪/, /HR姓名/, /岗位JD/, /JD细节/, /手机号/, /身份证/, /微信/,
+  /邮箱/, /BOSS直聘/i, /猎聘/, /拉勾/, /实习僧/, /脉脉/,
+];
+
+function isSafeClue(line) {
+  return !CLUE_BLOCKED_PATTERNS.some((pattern) => pattern.test(line));
+}
+
 function docClues(dateStr) {
   const ledgerFile = join(root, 'docs/任务台账.md');
   const devLogFile = join(root, 'docs/开发日志.md');
