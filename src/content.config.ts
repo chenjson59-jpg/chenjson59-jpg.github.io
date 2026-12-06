@@ -90,4 +90,34 @@ const portfolio = defineCollection({
   }),
 });
 
-export const collections = { posts, profile, experience, projects, portfolio };
+// 公开每日日志（阶段 7）：src/content/journal/YYYY-MM-DD.md，文件名即 slug。
+// 红线：求职只有非负整数，禁止公司名/HR/JD 等自由文本；草稿 draft:true 不进生产构建。
+const journal = defineCollection({
+  loader: glob({ pattern: 'journal/**/*.md', base: './src/content' }),
+  schema: z.object({
+    title: z.string(),                          // 'YYYY-MM-DD 每日日志'
+    pubDate: z.coerce.date(),                   // YAML 中必须写引号 '2026-12-04'
+    draft: z.boolean().default(true),
+    autoWork: z.array(z.string()).default([]),  // 自动区：有仓库痕迹的工作摘要
+    reading: z.array(z.object({
+      name: z.string(),
+      progress: z.string(),
+      thought: z.string().optional(),
+    })).default([]),
+    leetcode: z.array(z.object({
+      id: z.number().int().positive(),
+      title: z.string(),
+      difficulty: z.enum(['简单', '中等', '困难']),
+      url: z.url(),
+      submissionUrl: z.url().optional(),
+    })).default([]),
+    jobHunt: z.object({
+      applications: z.number().int().nonnegative(),
+      hrReplies: z.number().int().nonnegative(),
+      interviews: z.number().int().nonnegative(),
+    }).optional(),
+    note: z.string().optional(),                // 一句话总结
+  }),
+});
+
+export const collections = { posts, profile, experience, projects, portfolio, journal };

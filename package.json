@@ -11,7 +11,8 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "check:refs": "node scripts/check-refs.mjs",
-    "new:post": "node scripts/new-post.mjs"
+    "new:post": "node scripts/new-post.mjs",
+    "new:journal": "node scripts/new-journal-draft.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",

@@ -742,6 +742,220 @@ a:hover {
   white-space: nowrap;
 }
 
+/* ---------- 阶段 7：每日日志 /journal/ ---------- */
+
+.journal-month {
+  margin-top: 1.75rem;
+}
+
+.journal-month-title {
+  font-size: 1.05rem;
+  color: var(--color-muted);
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.journal-month-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.journal-day {
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: #ffffff;
+  box-shadow: var(--shadow-card);
+  padding: 1.1rem 1.25rem;
+}
+
+.journal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.journal-title {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.journal-head time {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.journal-note {
+  margin: 0.4rem 0 0.2rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-surface);
+  border-radius: 0 0.4rem 0.4rem 0;
+  color: var(--color-text);
+}
+
+.journal-section {
+  margin-top: 0.85rem;
+}
+
+.journal-section h3 {
+  font-size: 0.95rem;
+  margin: 0 0 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text);
+}
+
+.journal-block {
+  margin-top: 0.7rem;
+}
+
+.journal-block h4 {
+  font-size: 0.88rem;
+  color: var(--color-muted);
+  margin: 0 0 0.35rem;
+}
+
+.journal-badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.05rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.badge-auto {
+  color: var(--color-accent);
+  background: #ddf4ff;
+  border-color: rgba(9, 105, 218, 0.3);
+}
+
+.badge-manual {
+  color: #8250df;
+  background: #fbefff;
+  border-color: rgba(130, 80, 223, 0.3);
+}
+
+.journal-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.journal-thought {
+  margin: 0.2rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+}
+
+/* 力扣难度三色 pill */
+.lc-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.lc-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lc-pill {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.05rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.lc-easy {
+  color: var(--color-green);
+  background: #dafbe1;
+  border-color: rgba(26, 127, 55, 0.3);
+}
+
+.lc-mid {
+  color: #9a6700;
+  background: #fff8c5;
+  border-color: rgba(154, 103, 0, 0.3);
+}
+
+.lc-hard {
+  color: #cf222e;
+  background: #ffebe9;
+  border-color: rgba(207, 34, 46, 0.3);
+}
+
+.lc-sub {
+  font-size: 0.82rem;
+  color: var(--color-muted);
+}
+
+/* 求职三整数统计块 */
+.jobhunt-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.jobhunt-stat {
+  flex: 1 1 5.5rem;
+  min-width: 5.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.6rem;
+  background: var(--color-surface);
+  padding: 0.6rem 0.5rem;
+  text-align: center;
+}
+
+.jobhunt-num {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  line-height: 1.2;
+}
+
+.jobhunt-label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  margin-top: 0.15rem;
+}
+
+.journal-empty {
+  margin-top: 2rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  border: 1px dashed var(--color-border);
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.journal-empty p {
+  margin: 0.25rem 0;
+}
+
+.journal-empty-sub {
+  color: var(--color-muted);
+  font-size: 0.88rem;
+}
+
+.journal-prose {
+  margin-top: 1.25rem;
+}
 /* ---------- 移动端（375px 视口覆盖） ---------- */
 
 @media (max-width: 640px) {

@@ -1,0 +1,134 @@
+---
+// JournalDay.astro —— 每日日志的结构化渲染块，列表与详情共用。
+// 规则：空字段整段不渲染；求职只展示非负整数；难度三色 pill；自动/手动来源徽章。
+import type { CollectionEntry } from 'astro:content';
+
+type Journal = CollectionEntry<'journal'>;
+
+interface Props {
+  day: Journal;
+  detail?: boolean;
+}
+
+const { day, detail = false } = Astro.props;
+const { data } = day;
+const slug = day.id.replace(/^journal\//, '');
+const href = `/journal/${slug}/`;
+const dateLabel = data.pubDate.toLocaleDateString('zh-CN', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  weekday: 'long',
+});
+const diffClass: Record<string, string> = {
+  简单: 'lc-easy',
+  中等: 'lc-mid',
+  困难: 'lc-hard',
+};
+const hasManual =
+  data.reading.length > 0 || data.leetcode.length > 0 || Boolean(data.jobHunt);
+---
+
+<article class="journal-day">
+  <header class="journal-head">
+    {
+      detail ? (
+        <h1 class="journal-title">{data.title}</h1>
+      ) : (
+        <h2 class="journal-title"><a href={href}>{data.title}</a></h2>
+      )
+    }
+    <time datetime={data.pubDate.toISOString()}>{dateLabel}</time>
+  </header>
+
+  {
+    data.note && <p class="journal-note">{data.note}</p>
+  }
+
+  {
+    data.autoWork.length > 0 && (
+      <section class="journal-section">
+        <h3><span class="journal-badge badge-auto">自动记录</span>当日工作</h3>
+        <ul class="journal-list">
+          {data.autoWork.map((work) => <li>{work}</li>)}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    hasManual && (
+      <section class="journal-section">
+        <h3><span class="journal-badge badge-manual">手动补充</span></h3>
+
+        {
+          data.reading.length > 0 && (
+            <div class="journal-block">
+              <h4>读书 / 课程</h4>
+              <ul class="journal-list">
+                {data.reading.map((r) => (
+                  <li>
+                    <strong>{r.name}</strong>：{r.progress}
+                    {r.thought && <p class="journal-thought">感想：{r.thought}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+
+        {
+          data.leetcode.length > 0 && (
+            <div class="journal-block">
+              <h4>力扣</h4>
+              <ul class="journal-list lc-list">
+                {data.leetcode.map((q) => (
+                  <li>
+                    <span class:list={['lc-pill', diffClass[q.difficulty]]}>{q.difficulty}</span>
+                    <a href={q.url} target="_blank" rel="noopener noreferrer">
+                      {q.id}. {q.title}
+                    </a>
+                    {
+                      q.submissionUrl && (
+                        <a
+                          class="lc-sub"
+                          href={q.submissionUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          提交记录 ↗
+                        </a>
+                      )
+                    }
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+
+        {
+          data.jobHunt && (
+            <div class="journal-block">
+              <h4>求职进展</h4>
+              <div class="jobhunt-stats">
+                <div class="jobhunt-stat">
+                  <span class="jobhunt-num">{data.jobHunt.applications}</span>
+                  <span class="jobhunt-label">投递</span>
+                </div>
+                <div class="jobhunt-stat">
+                  <span class="jobhunt-num">{data.jobHunt.hrReplies}</span>
+                  <span class="jobhunt-label">HR 回复</span>
+                </div>
+                <div class="jobhunt-stat">
+                  <span class="jobhunt-num">{data.jobHunt.interviews}</span>
+                  <span class="jobhunt-label">约面</span>
+                </div>
+              </div>
+            </div>
+          )
+        }
+      </section>
+    )
+  }
+</article>

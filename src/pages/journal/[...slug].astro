@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JournalDay from '../../components/JournalDay.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+
+type Journal = CollectionEntry<'journal'>;
+
+export async function getStaticPaths() {
+  const days = await getCollection('journal', ({ data }) =>
+    import.meta.env.PROD ? !data.draft : true,
+  );
+  // 升序：index 小的更早，便于计算上一天/下一天
+  const sorted = days.sort(
+    (a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf(),
+  );
+
+  return sorted.map((day, index) => {
+    // Astro 7 rest 路由 params 只收字符串：entry.id 去掉 'journal/' 前缀，得到 YYYY-MM-DD
+    const slug = day.id.replace(/^journal\//, '');
+    return {
+      params: { slug },
+      props: {
+        day,
+        older: sorted[index - 1] ?? null, // 上一天（更早）
+        newer: sorted[index + 1] ?? null, // 下一天（更晚）
+      },
+    };
+  });
+}
+
+interface Props {
+  day: Journal;
+  older: Journal | null;
+  newer: Journal | null;
+}
+
+const { day, older, newer } = Astro.props;
+const { Content } = await render(day);
+const dateLabel = day.data.pubDate.toLocaleDateString('zh-CN', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+const dayHref = (d: Journal) => `/journal/${d.id.replace(/^journal\//, '')}/`;
+---
+
+<BaseLayout title={day.data.title} description={`${dateLabel} 每日日志`}>
+  <nav class="breadcrumb" aria-label="面包屑">
+    <a href="/journal/">日志</a> <span aria-hidden="true">/</span> {dateLabel}
+  </nav>
+
+  <JournalDay day={day} detail={true} />
+
+  <div class="prose journal-prose">
+    <Content />
+  </div>
+
+  <nav class="post-nav" aria-label="日志翻页">
+    {
+      older && (
+        <a class="post-nav-item" href={dayHref(older)}>
+          <span class="post-nav-dir">上一天</span>
+          <span class="post-nav-title">{older.data.title}</span>
+        </a>
+      )
+    }
+    {
+      newer && (
+        <a class="post-nav-item post-nav-next" href={dayHref(newer)}>
+          <span class="post-nav-dir">下一天</span>
+          <span class="post-nav-title">{newer.data.title}</span>
+        </a>
+      )
+    }
+  </nav>
+</BaseLayout>

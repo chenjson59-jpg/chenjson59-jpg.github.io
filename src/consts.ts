@@ -6,6 +6,7 @@ export const NAV_ITEMS = [
   { label: '作品集', href: '/works/' },
   { label: '工作经历', href: '/experience/' },
   { label: '文章', href: '/posts/' },
+  { label: '日志', href: '/journal/' },
 ] as const;
 
 // 统计隔离层配置（设计方案第 9 节）。换厂商只改本文件 + Analytics.astro

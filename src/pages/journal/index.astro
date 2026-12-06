@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JournalDay from '../../components/JournalDay.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+type Journal = CollectionEntry<'journal'>;
+
+// 生产构建过滤草稿；本地 dev 保留草稿便于预览（与 posts 同一模式）
+const allDays = await getCollection('journal', ({ data }) =>
+  import.meta.env.PROD ? !data.draft : true,
+);
+const days = allDays.sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+// 按月份分组（倒序：Map 保持插入顺序，days 已倒序，首次出现的月份即最新月）
+const groups: { month: string; items: Journal[] }[] = [];
+for (const day of days) {
+  const month = day.data.pubDate.toLocaleDateString('zh-CN', {
+    year: 'numeric',
+    month: 'long',
+  });
+  const last = groups[groups.length - 1];
+  if (last && last.month === month) {
+    last.items.push(day);
+  } else {
+    groups.push({ month, items: [day] });
+  }
+}
+---
+
+<BaseLayout title="日志" description="每日学习与工程实践日志，按日期倒序记录">
+  <h1 class="page-title">日志</h1>
+  <p class="page-note">共 {days.length} 篇每日日志，按日期倒序排列。</p>
+
+  {
+    days.length === 0 ? (
+      <div class="journal-empty" role="status">
+        <p>还没有公开的每日日志。</p>
+        <p class="journal-empty-sub">日志草稿确认发布后会出现在这里。</p>
+      </div>
+    ) : (
+      groups.map((group) => (
+        <section class="journal-month">
+          <h2 class="journal-month-title">{group.month}</h2>
+          <div class="journal-month-items">
+            {group.items.map((day) => <JournalDay day={day} />)}
+          </div>
+        </section>
+      ))
+    )
+  }
+</BaseLayout>
