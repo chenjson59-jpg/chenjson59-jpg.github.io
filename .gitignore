@@ -21,3 +21,6 @@ Thumbs.db
 
 # 本地视觉验证截图与临时产物（脚本 scripts/verify-visual.mjs 入库，截图不入库）
 outputs/
+
+# D19 跨仓库采集本地允许清单（含本机绝对路径，不入库；.example 入库）
+configs/journal-repos.local.json
