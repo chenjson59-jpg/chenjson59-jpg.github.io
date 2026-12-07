@@ -50,7 +50,14 @@ const hasManual =
       <section class="journal-section">
         <h3><span class="journal-badge badge-auto">自动记录</span>当日工作</h3>
         <ul class="journal-list">
-          {data.autoWork.map((work) => <li>{work}</li>)}
+          {
+            data.autoWork.map((item) => (
+              <li>
+                <span class="journal-project">{item.project}</span>
+                {item.work}
+              </li>
+            ))
+          }
         </ul>
       </section>
     )

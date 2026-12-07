@@ -68,6 +68,14 @@ const READING_KEYS = new Set(['name', 'progress', 'thought']);
 const LEETCODE_KEYS = new Set(['id', 'title', 'difficulty', 'url', 'submissionUrl']);
 const JOB_HUNT_KEYS = new Set(['applications', 'hrReplies', 'interviews']);
 const DIFFICULTIES = ['简单', '中等', '困难'];
+// autoWork 项目归属（S7-11 / D18）：与 content.config.ts 的 JOURNAL_PROJECTS 枚举保持同步
+const JOURNAL_PROJECTS = new Set([
+  '个人博客',
+  '标书智能编写多角色 LLM 工作流',
+  '竞品独立站调研机器人',
+  'Pinterest 内容运营工作流',
+]);
+const AUTOWORK_KEYS = new Set(['project', 'work']);
 
 function isPlainObject(value) {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -163,10 +171,19 @@ for (const file of journalFiles) {
 
   if (data.autoWork !== undefined) {
     if (!Array.isArray(data.autoWork)) {
-      errors.push(`${where}: autoWork 必须是字符串数组`);
+      errors.push(`${where}: autoWork 必须是 {project, work} 对象数组`);
     } else {
-      data.autoWork.forEach((work, i) => {
-        if (!nonEmptyString(work)) errors.push(`${where}: autoWork[${i}] 必须是非空字符串`);
+      data.autoWork.forEach((item, i) => {
+        const at = `${where} autoWork[${i}]`;
+        if (!isPlainObject(item)) {
+          errors.push(`${at}: 必须是 {project, work} 对象，不接受裸字符串`);
+          return;
+        }
+        rejectUnknownKeys(at, item, AUTOWORK_KEYS);
+        if (!nonEmptyString(item.project) || !JOURNAL_PROJECTS.has(item.project)) {
+          errors.push(`${at}: project 不在允许清单内 -> ${JSON.stringify(item.project)}`);
+        }
+        if (!nonEmptyString(item.work)) errors.push(`${at}: work 必须是非空字符串`);
       });
     }
   }

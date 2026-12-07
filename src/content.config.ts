@@ -90,6 +90,14 @@ const portfolio = defineCollection({
   }),
 });
 
+// 每日日志 autoWork 项目归属枚举（S7-11 / D18）：新增项目时同步此清单与 check-refs.mjs
+const JOURNAL_PROJECTS = [
+  '个人博客',
+  '标书智能编写多角色 LLM 工作流',
+  '竞品独立站调研机器人',
+  'Pinterest 内容运营工作流',
+] as const;
+
 // 公开每日日志（阶段 7）：src/content/journal/YYYY-MM-DD.md，文件名即 slug。
 // 红线：求职只有非负整数，禁止公司名/HR/JD 等自由文本；草稿 draft:true 不进生产构建。
 const journal = defineCollection({
@@ -98,7 +106,10 @@ const journal = defineCollection({
     title: z.string(),                          // 'YYYY-MM-DD 每日日志'
     pubDate: z.coerce.date(),                   // YAML 中必须写引号 '2026-12-04'
     draft: z.boolean().default(true),
-    autoWork: z.array(z.string()).default([]),  // 自动区：有仓库痕迹的工作摘要
+    autoWork: z.array(z.object({                        // 自动区：每条工作标注所属项目（S7-11）
+      project: z.enum(JOURNAL_PROJECTS),
+      work: z.string().min(1),
+    })).default([]),
     reading: z.array(z.object({
       name: z.string(),
       progress: z.string(),

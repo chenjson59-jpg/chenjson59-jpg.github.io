@@ -852,6 +852,18 @@ a:hover {
   gap: 0.3rem;
 }
 
+.journal-project {
+  display: inline-block;
+  margin-right: 0.45rem;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  white-space: nowrap;
+}
 .journal-thought {
   margin: 0.2rem 0 0;
   color: var(--color-muted);

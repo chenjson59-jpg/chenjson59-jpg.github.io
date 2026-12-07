@@ -110,10 +110,12 @@ if (journalLinks.length === 0) {
   check('日志空集合显示占位文案', journalListDom.includes('journal-empty'));
 } else {
   check('日志列表按月分组', journalListDom.includes('journal-month-title'));
+  check('日志列表 DOM 含项目徽章 journal-project', journalListDom.includes('journal-project'));
   for (const link of journalLinks) {
     const dom = dumpDom(base + link);
     check(`日志详情 ${link} 含 journal-day`, dom.includes('journal-day'));
     check(`日志详情 ${link} 含面包屑`, dom.includes('href="/journal/"'));
+    check(`日志详情 ${link} 含项目徽章与项目名`, dom.includes('journal-project') && dom.includes('个人博客'));
   }
 }
 
@@ -241,6 +243,9 @@ const journalMetricsExpression = `(() => {
     pillBg: style('.lc-pill', 'background-color'),
     jobStat: box('.jobhunt-stat'),
     cardRadius: style('.journal-day', 'border-radius'),
+    project: box('.journal-project'),
+    projectBg: style('.journal-project', 'background-color'),
+    projectCount: document.querySelectorAll('.journal-project').length,
   };
 })()`;
 
@@ -270,6 +275,15 @@ try {
         metrics.card.right <= width + 2 && metrics.card.x >= 0 && metrics.cardRadius === '12px',
         `radius=${metrics.cardRadius}, right=${metrics.card.right}`,
       );
+      check(
+        `journal 列表项目徽章 ${width}x${height} 可见且在视口内、有背景色`,
+        metrics.projectCount > 0 &&
+          visible(metrics.project) &&
+          metrics.project.right <= width + 2 &&
+          Boolean(metrics.projectBg) &&
+          metrics.projectBg !== 'rgba(0, 0, 0, 0)',
+        `count=${metrics.projectCount}, box=${JSON.stringify(metrics.project)}, bg=${metrics.projectBg}`,
+      );
     }
   }
 
@@ -295,6 +309,15 @@ try {
         );
       }
       if (metrics.jobStat) check(`journal 求职统计块 ${width}x${height} 可见`, visible(metrics.jobStat));
+      check(
+        `journal 详情项目徽章 ${width}x${height} 可见且在视口内、有背景色`,
+        metrics.projectCount > 0 &&
+          visible(metrics.project) &&
+          metrics.project.right <= width + 2 &&
+          Boolean(metrics.projectBg) &&
+          metrics.projectBg !== 'rgba(0, 0, 0, 0)',
+        `count=${metrics.projectCount}, box=${JSON.stringify(metrics.project)}, bg=${metrics.projectBg}`,
+      );
     }
   }
 } finally {
